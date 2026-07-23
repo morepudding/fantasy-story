@@ -1,0 +1,47 @@
+{
+  "source": "image-generation/assets/paige/references/paige-face-canonical.png",
+  "sourceSize": {
+    "width": 768,
+    "height": 1024
+  },
+  "coordinateConvention": "Pillow crop box: left, top, right-exclusive, bottom-exclusive",
+  "crops": {
+    "reference-full.png": {
+      "box": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "outputSize": {
+        "width": 768,
+        "height": 1024
+      }
+    },
+    "reference-head.png": {
+      "box": [
+        36,
+        8,
+        732,
+        744
+      ],
+      "outputSize": {
+        "width": 696,
+        "height": 736
+      }
+    },
+    "reference-face.png": {
+      "box": [
+        130,
+        126,
+        638,
+        626
+      ],
+      "outputSize": {
+        "width": 508,
+        "height": 500
+      }
+    }
+  },
+  "resampling": "none; crop only; no stretching"
+}

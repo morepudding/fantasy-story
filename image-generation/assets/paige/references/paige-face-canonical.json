@@ -1,0 +1,21 @@
+﻿{
+    "candidate":  3,
+    "image":  "paige-canonical-candidate-03-seed-345678.png",
+    "positivePrompt":  "Editorial cinematic portrait of Paige, a fictional adult woman. Paige is a fictional adult woman, 29 years old, with an unmistakably mature feminine face. She is 168 cm tall and has a naturally curvy, athletic hourglass figure, with a defined waist, full hips, strong thighs, a naturally generous bust, and realistic proportions. She has a warm fair complexion with subtle golden undertones, natural skin texture, a few faint freckles across the bridge of her nose, and a small distinctive beauty mark just below her left eye. Her face is softly heart-shaped, with defined but not sharp cheekbones, a delicate jawline, and slightly full cheeks. She has large almond-shaped grey-green eyes, dark limbal rings, thick natural eyelashes, and straight dark eyebrows with a subtle arch. Her nose is small and straight with a softly rounded, slightly upturned tip. Her lips are naturally full, with a clearly fuller lower lip and a muted rose color. Her hair is long, thick, dark chestnut brown, naturally wavy, and reaches below her chest. She has a dense straight fringe resting just above her eyebrows, with a few softer strands framing her face. Her expression is calm, self-assured, intelligent, and faintly teasing, with direct eye contact and the beginning of a restrained smile. She wears very light natural makeup: subtle brown eyeliner, mascara, softly flushed cheeks, and muted rose lips. Her canonical outfit is a fitted black ribbed sleeveless top with a square neckline, worn beneath a loose ivory shirt left open. She wears small silver hoop earrings and no other visible jewelry. She has no tattoos, no facial piercings, no cosmetic-surgery appearance, and no exaggerated artificial features. Paige must remain recognizable as the exact same adult woman in every generated image. Mid-bust portrait, unobstructed face, frontal or very slight three-quarter angle, looking directly into the camera, neutral expression with quiet confidence, all hair fully visible, hands out of frame, simple recognizable outfit, restrained interior background, soft natural light, credible natural skin texture, photographed with a 50 mm lens, shallow depth of field, subtly idealized photorealism.",
+    "negativePrompt":  "(octane render, render, drawing, anime, bad photo, bad photography:1.3),\n(worst quality, low quality, blurry:1.2),\n(bad teeth, deformed teeth, deformed lips),\n(bad anatomy, bad proportions:1.1),\n(deformed iris, deformed pupils),\n(deformed eyes, bad eyes),\n(deformed face, ugly face, bad face),\n(deformed hands, bad hands, fused fingers),\nmorbid, mutilated, mutation, disfigured,\nchild, teenager, underage, young-looking",
+    "seed":  345678,
+    "checkpoint":  "RealVisXL_V5.0_Lightning_fp16.safetensors",
+    "resolution":  {
+                       "height":  1024,
+                       "width":  768
+                   },
+    "sampler":  "DPM++ SDE",
+    "scheduler":  "Karras",
+    "steps":  5,
+    "cfg":  1.5,
+    "durationSeconds":  198.256,
+    "date":  "2026-07-21T21:05:47.6555275Z",
+    "comfyuiVersion":  "0.28.0",
+    "memoryMode":  "dynamic",
+    "workflow":  "image-generation/workflows/paige-canonical-portrait.json"
+}

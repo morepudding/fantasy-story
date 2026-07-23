@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "sept-nuits-ch1",
+  "production": {
+    "route": "codex-imagegen",
+    "prompts": "sept-nuits-ch1.prompts.json",
+    "identityReference": "src/renderer/assets/paige-portrait-v2.png"
+  },
+  "default": {
+    "portraitId": "paige-vigilant",
+    "transition": "crossfade"
+  },
+  "scenes": {
+    "act-1-threshold": {
+      "src": "assets/visuals/sept-nuits-ch1/scenes/act-1-threshold.png",
+      "alt": "Paige attend au bout de l’entrée tandis que la tempête fait rage derrière la porte ouverte.",
+      "label": "Au seuil · Tempête en approche",
+      "focus": "50% 48%"
+    },
+    "act-1-bookings": {
+      "src": "assets/visuals/sept-nuits-ch1/scenes/act-1-bookings.png",
+      "alt": "Paige compare deux confirmations de réservation posées sur la console de l’entrée.",
+      "label": "Dans l’entrée · Deux confirmations",
+      "focus": "57% 50%"
+    },
+    "act-1-storm-departure": {
+      "src": "assets/visuals/sept-nuits-ch1/scenes/act-1-storm-departure.png",
+      "alt": "Une valise abandonnée sous la pluie fait face à une route côtière devenue impraticable.",
+      "label": "Dehors · Route impraticable",
+      "focus": "50% 56%"
+    },
+    "act-3-boundaries": {
+      "src": "assets/visuals/sept-nuits-ch1/scenes/act-3-boundaries.png",
+      "alt": "Paige se tient près du couloir des chambres tandis que le canapé reste libre au premier plan.",
+      "label": "Dans le salon · Les limites concrètes",
+      "focus": "58% 50%"
+    },
+    "act-4-storm-window": {
+      "src": "assets/visuals/sept-nuits-ch1/scenes/act-4-storm-window.png",
+      "alt": "Paige se tient près de la baie vitrée, avec une bouilloire et deux tasses face à la tempête.",
+      "label": "Devant la baie · Le silence de la tempête",
+      "focus": "58% 48%"
+    },
+    "act-5-ladder": {
+      "src": "assets/visuals/sept-nuits-ch1/scenes/act-5-ladder.png",
+      "alt": "Romain stabilise l’échelle pendant que Paige retient le volet sous la pluie.",
+      "label": "Sur la terrasse · Le volet",
+      "focus": "55% 46%"
+    },
+    "success-trust": {
+      "src": "assets/visuals/sept-nuits-ch1/scenes/success-trust.png",
+      "alt": "Paige fait face à Romain sur la terrasse après avoir posé l’échelle en sécurité.",
+      "label": "Après la rafale · Elle choisit le rythme",
+      "focus": "52% 45%"
+    }
+  },
+  "portraits": {
+    "paige-vigilant": {
+      "src": "assets/visuals/sept-nuits-ch1/portraits/paige-vigilant.png",
+      "alt": "Paige, vigilante.",
+      "label": "Vigilante",
+      "focus": "50% 30%"
+    },
+    "paige-irritated": {
+      "src": "assets/visuals/sept-nuits-ch1/portraits/paige-irritated.png",
+      "alt": "Paige, irritée mais maîtresse d’elle-même.",
+      "label": "Irritée",
+      "focus": "50% 30%"
+    },
+    "paige-evaluating": {
+      "src": "assets/visuals/sept-nuits-ch1/portraits/paige-evaluating.png",
+      "alt": "Paige observe et évalue la situation.",
+      "label": "Elle vous évalue",
+      "focus": "50% 30%"
+    },
+    "paige-alarmed": {
+      "src": "assets/visuals/sept-nuits-ch1/portraits/paige-alarmed.png",
+      "alt": "Paige laisse paraître une inquiétude soudaine.",
+      "label": "Inquiète",
+      "focus": "50% 30%"
+    },
+    "paige-closed": {
+      "src": "assets/visuals/sept-nuits-ch1/portraits/paige-closed.png",
+      "alt": "Paige s’est refermée.",
+      "label": "Fermée",
+      "focus": "50% 30%"
+    },
+    "paige-softened": {
+      "src": "assets/visuals/sept-nuits-ch1/portraits/paige-softened.png",
+      "alt": "Paige paraît légèrement rassurée.",
+      "label": "Un peu rassurée",
+      "focus": "50% 30%"
+    },
+    "paige-vulnerable": {
+      "src": "assets/visuals/sept-nuits-ch1/portraits/paige-vulnerable.png",
+      "alt": "Paige laisse paraître une vulnérabilité contenue.",
+      "label": "Elle s’ouvre",
+      "focus": "50% 30%"
+    },
+    "paige-focused": {
+      "src": "assets/visuals/sept-nuits-ch1/portraits/paige-focused.png",
+      "alt": "Paige reste concentrée sous la pression.",
+      "label": "Concentrée",
+      "focus": "50% 30%"
+    },
+    "paige-warm": {
+      "src": "assets/visuals/sept-nuits-ch1/portraits/paige-warm.png",
+      "alt": "Paige regarde Romain avec une confiance chaleureuse.",
+      "label": "En confiance",
+      "focus": "50% 30%"
+    }
+  },
+  "acts": {
+    "act-1": { "sceneId": "act-1-threshold", "portraitId": "paige-vigilant" },
+    "act-2": { "sceneId": "act-1-bookings", "portraitId": "paige-softened" },
+    "act-3": { "sceneId": "act-3-boundaries", "portraitId": "paige-evaluating" },
+    "act-4": { "sceneId": "act-4-storm-window", "portraitId": "paige-softened" },
+    "act-5": { "sceneId": "act-5-ladder", "portraitId": "paige-focused" }
+  },
+  "nodes": {
+    "a1-entry": { "sceneId": "act-1-threshold", "portraitId": "paige-vigilant" },
+    "a1-repair-stop": { "sceneId": "act-1-threshold", "portraitId": "paige-irritated" },
+    "a1-repair-apology": { "sceneId": "act-1-threshold", "portraitId": "paige-evaluating" },
+    "a1-proof": { "sceneId": "act-1-threshold", "portraitId": "paige-evaluating" },
+    "a1-inspection": { "sceneId": "act-1-bookings", "portraitId": "paige-vigilant" },
+    "a1-leave-warning": { "sceneId": "act-1-threshold", "portraitId": "paige-alarmed" },
+    "a1-flirt-warning": { "sceneId": "act-1-threshold", "portraitId": "paige-irritated" },
+    "a2-entry": { "sceneId": "act-1-bookings", "portraitId": "paige-softened" },
+    "a2-accusation-warning": { "sceneId": "act-1-bookings", "portraitId": "paige-irritated" },
+    "a2-compare-details": { "sceneId": "act-1-bookings", "portraitId": "paige-evaluating" },
+    "a2-call-result": { "sceneId": "act-1-bookings", "portraitId": "paige-evaluating" },
+    "a3-entry": { "sceneId": "act-3-boundaries", "portraitId": "paige-evaluating" },
+    "a3-joke-branch": { "sceneId": "act-3-boundaries", "portraitId": "paige-irritated" },
+    "a3-boundaries": { "sceneId": "act-3-boundaries", "portraitId": "paige-softened" },
+    "a4-entry": { "sceneId": "act-4-storm-window", "portraitId": "paige-evaluating" },
+    "a4-lie-branch": { "sceneId": "act-4-storm-window", "portraitId": "paige-irritated" },
+    "a4-honesty": { "sceneId": "act-4-storm-window", "portraitId": "paige-softened" },
+    "a4-listen": { "sceneId": "act-4-storm-window", "portraitId": "paige-vulnerable" },
+    "a5-entry": { "sceneId": "act-5-ladder", "portraitId": "paige-focused" },
+    "a5-ladder": { "sceneId": "act-5-ladder", "portraitId": "paige-alarmed" },
+    "success-desire": { "sceneId": "success-trust", "portraitId": "paige-warm" },
+    "fail-threat": { "sceneId": "act-1-threshold", "portraitId": "paige-closed" },
+    "fail-storm-departure": { "sceneId": "act-1-storm-departure", "portraitId": "paige-alarmed" },
+    "fail-lie": { "sceneId": "act-1-threshold", "portraitId": "paige-closed" },
+    "fail-control": { "sceneId": "act-1-threshold", "portraitId": "paige-closed" },
+    "fail-accusation": { "sceneId": "act-1-bookings", "portraitId": "paige-closed" },
+    "fail-boundaries": { "sceneId": "act-3-boundaries", "portraitId": "paige-closed" },
+    "fail-delayed-joke": { "sceneId": "act-3-boundaries", "portraitId": "paige-closed" },
+    "fail-dishonesty": { "sceneId": "act-4-storm-window", "portraitId": "paige-closed" },
+    "fail-ladder": { "sceneId": "act-5-ladder", "portraitId": "paige-alarmed" },
+    "fail-consent": { "sceneId": "act-4-storm-window", "portraitId": "paige-closed" }
+  },
+  "routes": {
+    "fail-control": {
+      "a2-entry": { "sceneId": "act-1-bookings", "portraitId": "paige-closed" },
+      "a2-accusation-warning": { "sceneId": "act-1-bookings", "portraitId": "paige-closed" }
+    },
+    "fail-consent": {
+      "a5-ladder": { "sceneId": "act-5-ladder", "portraitId": "paige-closed" }
+    }
+  }
+}

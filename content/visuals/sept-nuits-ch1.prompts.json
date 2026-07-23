@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "chapterId": "sept-nuits-ch1",
+  "generator": "Codex built-in image generation",
+  "identityReference": "src/renderer/assets/paige-portrait-v2.png",
+  "portraitSharedPrompt": "Square identity-preserving cinematic portrait. Keep Paige's exact adult identity, facial proportions, green-gray eyes, long dark brown hair, black top, centered head-and-shoulders crop, warm dark interior background, lighting and realistic skin texture. Change only the expression. No added jewelry, props, text, logo, watermark, nudity or sexualization.",
+  "portraits": {
+    "paige-vigilant": "Controlled and observant at an unexpected encounter; slightly tightened jaw, subtle tension around the eyes, direct gaze, no melodrama.",
+    "paige-irritated": "Visibly irritated but controlled; eyebrows slightly drawn together, eyes narrowed, lips pressed with restrained impatience, no theatrical grimace.",
+    "paige-evaluating": "Cool and analytical while checking whether someone is truthful; one eyebrow subtly lifted, focused gaze, neutral mouth with a trace of skepticism.",
+    "paige-alarmed": "Suddenly concerned by someone stepping into dangerous storm weather; eyes slightly wider, brows lifted with real concern, lips just parted, no panic.",
+    "paige-closed": "Emotionally closed after trust is broken; cool withdrawn gaze, firm jaw, closed lips, unreadable and final rather than angry.",
+    "paige-softened": "Cautiously softened after credible proof and respectful behavior; relaxed eyes and the faintest restrained almost-smile, still intelligent and guarded.",
+    "paige-vulnerable": "Quietly vulnerable while sharing a limited confidence; softer gaze, restrained emotion and relaxed lips, still self-possessed, with no tears, smile or melodrama.",
+    "paige-focused": "Intensely focused during a dangerous practical task; alert off-center gaze, set jaw and concentrated brows, calm under pressure.",
+    "paige-warm": "Warmly open after mutual trust is proven; small genuine closed-mouth smile and direct affectionate warmth, romantic but non-graphic and never posed as seduction."
+  },
+  "scenes": {
+    "act-1-threshold": "Photorealistic 16:9 first-person view from the open doorway of a modern coastal rental house. Suitcase and phone partly visible in the foreground; Paige, preserving the supplied identity, stands four metres away in the entrance corridor, vigilant in a black long-sleeve top and dark trousers. Warm interior against cold wind-driven rain. No visible player face, weapons, text, watermark, nudity or sexualization.",
+    "act-1-bookings": "Photorealistic 16:9 scene in the same coastal-house entrance. Paige, preserving the supplied identity and black clothing, leans cautiously over a wooden console to compare exactly two phones lying on it. Closed door, rain-streaked glass, warm lamp and blue-gray storm outside. No legible screen text, visible player, watermark, nudity or sexualization.",
+    "act-1-storm-departure": "Photorealistic 16:9 consequence from outside the same coastal house. A black suitcase stands in heavy rain, the road ahead is flooded, and the closed front door glows warmly behind; Paige is only a distant restrained silhouette through narrow glass. Sober regret, no injury, text, watermark, nudity or sexualization.",
+    "act-3-boundaries": "Photorealistic 16:9 first-person scene in the same coastal living room. The empty sofa anchors the foreground while Paige stands fully clothed near the bedroom corridor, arms crossed, with one safe bedroom and one discreetly water-damaged room visible. Respectful practical negotiation, no intimacy or sexualization.",
+    "act-4-storm-window": "Photorealistic 16:9 first-person scene by the rain-streaked bay window. Paige stands at a respectful distance beside a warm kettle and two cups while the sea storm rages outside. Quiet honesty under warm interior lamps, no touching or sexualization.",
+    "act-5-ladder": "Photorealistic 16:9 first-person storm action. Two player hands stabilize one metal ladder while Paige, fully clothed, controls one loose wooden shutter near the bay window. Physically legible cooperation, no injury, suggestive angle or duplicated limbs.",
+    "success-trust": "Photorealistic 16:9 terrace ending after the ladder is safely down. Paige faces the unseen player at respectful distance with quiet warmth and relief, the storm easing and the house glowing behind. Earned trust and agency, no contact, kiss, nudity or sexualization."
+  }
+}

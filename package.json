@@ -1,0 +1,26 @@
+{
+  "name": "candy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A private, persistent character chat powered by the local Codex App Server.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/server/codex-client.js && node --check src/server/narrative-graph.js && node --check src/server/narrative-tree.js && node --check src/server/narrative-runtime.js && node --check src/server/narrative-studio.js && node --check src/server/visual-director.js && node --check src/server/conversation-service.js && node --check src/renderer/app.js && node --check src/renderer/studio.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "verify:narrative": "node tools/verify-narrative.js",
+    "verify:narrative-draft": "node tools/verify-narrative-draft.js",
+    "smoke:studio-ai": "node tools/smoke-studio-assistant.js",
+    "qa:visual": "electron tools/capture-visual-qa.js",
+    "image:paige:canonical": "powershell -NoProfile -ExecutionPolicy Bypass -File image-generation/scripts/Invoke-PaigeCanonical.ps1",
+    "image:paige:identity-test": "powershell -NoProfile -ExecutionPolicy Bypass -File image-generation/scripts/Invoke-PaigeIdentityTests.ps1"
+  },
+  "devDependencies": {
+    "electron": "^40.2.0"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "cytoscape": "^3.34.0"
+  }
+}

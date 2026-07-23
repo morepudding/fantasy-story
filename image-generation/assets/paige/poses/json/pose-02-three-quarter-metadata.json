@@ -1,0 +1,107 @@
+{
+  "pose": "02-three-quarter",
+  "method": "OpenPose extraction from the best usable relaxed three-quarter source, deterministically completed to 35-degree body geometry with explicit legs.",
+  "dimensions": {
+    "width": 768,
+    "height": 1024
+  },
+  "keypointOrder": [
+    "nose",
+    "neck",
+    "right_shoulder",
+    "right_elbow",
+    "right_wrist",
+    "left_shoulder",
+    "left_elbow",
+    "left_wrist",
+    "right_hip",
+    "right_knee",
+    "right_ankle",
+    "left_hip",
+    "left_knee",
+    "left_ankle",
+    "right_eye",
+    "left_eye",
+    "right_ear",
+    "left_ear"
+  ],
+  "coordinatesNormalized": [
+    [
+      0.52,
+      0.11
+    ],
+    [
+      0.5,
+      0.2
+    ],
+    [
+      0.42,
+      0.22
+    ],
+    [
+      0.39,
+      0.39
+    ],
+    [
+      0.39,
+      0.56
+    ],
+    [
+      0.58,
+      0.2
+    ],
+    [
+      0.61,
+      0.37
+    ],
+    [
+      0.62,
+      0.54
+    ],
+    [
+      0.46,
+      0.5
+    ],
+    [
+      0.45,
+      0.7
+    ],
+    [
+      0.45,
+      0.91
+    ],
+    [
+      0.55,
+      0.49
+    ],
+    [
+      0.57,
+      0.69
+    ],
+    [
+      0.58,
+      0.9
+    ],
+    [
+      0.5,
+      0.1
+    ],
+    [
+      0.54,
+      0.1
+    ],
+    [
+      0.48,
+      0.11
+    ],
+    [
+      0.56,
+      0.11
+    ]
+  ],
+  "preprocessor": "OpenposePreprocessor + RenderPeopleKps",
+  "detectionResolution": 768,
+  "detectBody": true,
+  "detectHands": false,
+  "detectFace": false
+}

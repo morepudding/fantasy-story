@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "identityDescription": "Paige is a fictional adult woman, 29 years old, with an unmistakably mature feminine appearance, a softly heart-shaped face, defined but not sharp cheekbones, a delicate jawline, slightly full cheeks, large almond-shaped grey-green eyes with dark limbal rings, a small straight nose with a softly rounded slightly upturned tip, naturally full muted-rose lips with a fuller lower lip, straight dark eyebrows with a subtle arch, warm fair skin with subtle golden undertones and credible natural texture, faint freckles across the bridge of her nose, a small beauty mark just below her left eye, and thick dark chestnut-brown naturally wavy hair.",
+  "bodyDescription": "Paige is a fictional 29-year-old adult woman, approximately 168 cm tall. She has a naturally curvy athletic hourglass build with balanced shoulder width, a proportional medium-full adult bust, a visibly defined but anatomically natural waist, full rounded hips, strong shapely thighs, and proportionally long legs. Her ribcage is moderately narrow but realistic. Her stomach is naturally flat but not unnaturally hollow. Her body appears healthy, feminine and physically plausible. Her bust, waist-to-hip ratio, shoulder width, thigh volume and general body mass must remain consistent across views. She does not have an exaggerated breast size, an impossibly tiny waist, oversized hips, surgically enhanced proportions or a bodybuilder physique.",
+  "outfitDescription": "A matte black sleeveless fitted adult athletic unitard, completely opaque, with a high crew neckline, no cleavage, no lingerie details, and fitted shorts ending at mid-thigh. The garment follows the natural body without corseting or exaggerating the waist, bust, hips or thighs. No heels, jewelry, jacket or accessory.",
+  "environmentDescription": "Seamless neutral medium-grey studio background, soft neutral studio lighting, no dramatic rim light, no colored lighting, no furniture, no visible props, no bedroom, no office, no outdoor location, no beige portrait background, no depth-of-field effects hiding the body. Realistic editorial studio photography, 50 mm photographic lens, camera at approximately waist or lower-chest height, camera kept level, no wide-angle distortion, no low-angle heroic shot, no high-angle slimming shot, no exaggerated perspective, body centered in frame, enough distance from camera to avoid deforming proportions.",
+  "appearanceDescription": "Neutral relaxed adult expression, direct gaze when the face is visible, closed mouth, no smile, no seductive expression, no annoyed expression, no dramatic makeup variation. Dark chestnut-brown naturally wavy hair with the same general length and volume as canonical Paige, kept away from the front of the torso when possible so shoulder and waist proportions remain readable.",
+  "checkpoint": "RealVisXL_V5.0_Lightning_fp16.safetensors",
+  "ipAdapterModel": "ip-adapter-plus-face_sdxl_vit-h.safetensors",
+  "clipVisionModel": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+  "reference": "face",
+  "referencePath": "paige/references/study/reference-face.png",
+  "weight": 0.65,
+  "weightType": "ease out",
+  "startAt": 0.0,
+  "endAt": 0.75,
+  "embedsScaling": "K+V",
+  "combineEmbeds": "concat",
+  "resolution": { "width": 768, "height": 1024 },
+  "steps": 5,
+  "cfg": 1.5,
+  "sampler": "dpmpp_sde",
+  "samplerDisplayName": "DPM++ SDE",
+  "scheduler": "karras",
+  "batchSize": 1,
+  "negativePrompt": "(octane render, render, drawing, anime, 3d, game character, plastic skin, bad photo, bad photography:1.3), (worst quality, low quality, blurry:1.2), (bad teeth, deformed teeth, deformed lips), (bad anatomy, bad proportions:1.1), (deformed iris, deformed pupils), (deformed eyes, bad eyes), (deformed face, ugly face, bad face), different woman, identity drift, different body type, different bust size, inconsistent bust size, different shoulder width, inconsistent shoulder width, different waist size, inconsistent waist, different hip width, inconsistent hips, different thigh size, inconsistent thighs, huge breasts, oversized breasts, push-up breasts, tiny waist, impossible waist, corseted waist, oversized hips, exaggerated hourglass, bodybuilder, extremely muscular body, underweight body, emaciated body, obese body, pregnant body, child, teenager, underage, young-looking, seductive pose, pin-up pose, arched back, extreme hip shift, crossed legs, hand on hip, twisted torso, unnatural spine, foreshortening, wide-angle distortion, low camera angle, high camera angle, lingerie, lace, swimsuit, bikini, dress, cleavage, transparent clothing, mint clothing, green clothing, teal clothing, jewelry, high heels, furniture, bed, sofa, office, outdoor scene, beige studio background, deformed anatomy, malformed limbs, extra limbs, missing limbs, bad hands, fused fingers, extra fingers, anime, illustration, 3d render, plastic skin",
+  "families": [
+    { "id": "a", "displayName": "FAMILY A", "seed": 720001 },
+    { "id": "b", "displayName": "FAMILY B", "seed": 720002 },
+    { "id": "c", "displayName": "FAMILY C", "seed": 720003 },
+    { "id": "d", "displayName": "FAMILY D", "seed": 720004 }
+  ],
+  "views": [
+    { "id": "01", "slug": "front", "displayName": "FRONT THREE-QUARTER BODY", "poseDescription": "Paige standing upright in a neutral anatomical pose, facing directly toward the camera, body visible from the top of the head to mid-calf, feet outside the frame, shoulders level, spine straight, arms relaxed naturally beside the body, hands resting near the outside of the thighs, legs parallel with a small natural gap, weight distributed evenly between both legs." },
+    { "id": "02", "slug": "three-quarter", "displayName": "THREE-QUARTER BODY", "poseDescription": "Paige standing upright with her body rotated approximately 35 degrees from the camera, face turned gently toward the lens, body visible from the top of the head to mid-calf, shoulders relaxed, spine straight, arms hanging naturally, no hand on hip, no crossed legs, no exaggerated hip shift." },
+    { "id": "03", "slug": "profile", "displayName": "SIDE PROFILE", "poseDescription": "Paige standing in a clean side-profile anatomical pose, body rotated approximately 90 degrees from the camera, face turned only slightly toward the lens while preserving the profile, body visible from the top of the head to mid-calf, shoulders relaxed, stomach not sucked in, spine naturally aligned, arms hanging beside the body." },
+    { "id": "04", "slug": "mid-thigh", "displayName": "FRONT MID-THIGH DETAIL", "poseDescription": "Paige facing directly toward the camera, framed from the top of the head to mid-thigh, neutral upright posture, shoulders and hips level, arms naturally beside the body, hands partially visible but not covering the waist or hips, detailed visibility of shoulder width, ribcage, bust proportions, waist, hips and upper thighs." }
+  ]
+}

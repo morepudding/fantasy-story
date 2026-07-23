@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "referenceImage": "paige/references/paige-face-canonical.png",
+  "referenceProjectPath": "image-generation/assets/paige/references/paige-face-canonical.png",
+  "checkpoint": "RealVisXL_V5.0_Lightning_fp16.safetensors",
+  "ipAdapterModel": "ip-adapter-plus-face_sdxl_vit-h.safetensors",
+  "ipAdapterSha256": "677ad8860204f7d0bfba12d29e6c31ded9beefdf3e4bbd102518357d31a292c1",
+  "clipVisionModel": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+  "clipVisionSha256": "6ca9667da1ca9e0b0f75e46bb030f7e011f44f86cbfb8d5a36590fcd7507b030",
+  "pluginRepository": "https://github.com/comfyorg/comfyui-ipadapter",
+  "pluginCommit": "b188a6cb39b512a9c6da7235b880af42c78ccd0d",
+  "ipAdapterWeight": 0.85,
+  "ipAdapterWeightType": "linear",
+  "combineEmbeds": "concat",
+  "embedsScaling": "K+V",
+  "startAt": 0.0,
+  "endAt": 1.0,
+  "facialIdentityPrompt": "Paige, the exact same fictional 29-year-old adult woman shown in the face reference, unmistakably mature feminine facial structure, softly heart-shaped face, defined but not sharp cheekbones, delicate jawline, slightly full cheeks, large almond-shaped grey-green eyes with dark limbal rings, straight dark eyebrows with a subtle arch, small straight nose with a softly rounded slightly upturned tip, naturally full muted-rose lips with a fuller lower lip, warm fair skin with subtle golden undertones and credible natural texture, faint freckles across the bridge of her nose, small beauty mark just below her left eye, dark chestnut brown hair, mature adult appearance, exact same eye color, face shape, nose, lips, eyebrows, hair color and apparent age as the reference image",
+  "commonPrompt": "editorial cinematic photorealism, face clearly visible and unobstructed, direct emphasis on facial identity, hands out of frame, natural skin texture, 50 mm photographic lens, shallow depth of field, no fringe requirement, no complex clothing requirement",
+  "negativePrompt": "(octane render, render, drawing, anime, 3d, game character, plastic skin, bad photo, bad photography:1.3), (worst quality, low quality, blurry:1.2), (bad teeth, deformed teeth, deformed lips), (bad anatomy, bad proportions:1.1), (deformed iris, deformed pupils), (deformed eyes, bad eyes), (deformed face, ugly face, bad face), identity drift, different woman, different person, different eye color, different hair color, child, teenager, underage, young-looking, hands, visible hands",
+  "resolutions": [
+    { "width": 640, "height": 896 },
+    { "width": 512, "height": 768 }
+  ],
+  "steps": 5,
+  "cfg": 1.5,
+  "sampler": "dpmpp_sde",
+  "samplerDisplayName": "DPM++ SDE",
+  "scheduler": "karras",
+  "batchSize": 1,
+  "tests": [
+    { "id": 1, "seed": 345678, "slug": "frontal-neutral", "prompt": "front-facing head-and-shoulders portrait, neutral calm expression, direct eye contact, soft natural light, restrained plain interior background" },
+    { "id": 2, "seed": 345679, "slug": "three-quarter-smile", "prompt": "head-and-shoulders portrait at a slight three-quarter angle, gentle restrained smile, eyes toward the camera, soft natural light, restrained plain interior background" },
+    { "id": 3, "seed": 345680, "slug": "annoyed-evening", "prompt": "head-and-shoulders portrait, mildly annoyed and displeased expression, mature controlled emotion, eyes toward the camera, warm evening window light, restrained interior background" },
+    { "id": 4, "seed": 345681, "slug": "dark-office", "prompt": "mid-bust portrait in a dark understated office, serious calm expression, face clearly illuminated by soft directional practical light, hands out of frame, subdued cinematic background" }
+  ]
+}

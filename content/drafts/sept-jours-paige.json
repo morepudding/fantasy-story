@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 3,
+  "format": "branching-book",
+  "status": "draft",
+  "id": "sept-jours-paige",
+  "title": "Sept jours avec Paige",
+  "globalPremise": "Romain rencontre Paige à l’anniversaire de leur amie commune Léa. Une conversation ordinaire peut devenir, en une semaine, une véritable histoire — mais seulement si une suite très précise de décisions lui permet de la revoir.",
+  "chapterSummary": "À l’anniversaire de Léa, Romain rencontre Paige dans la cuisine. Une course à la supérette les rapproche, puis leurs messages ouvrent la possibilité d’un premier verre. Une semaine plus tard, une seconde rencontre peut devenir le début d’une histoire — à condition de rester sincère sans jamais considérer la suite comme acquise.",
+  "rating": "18+",
+  "participantsAllAdults": true,
+  "contentWarnings": ["alcool en contexte festif", "séduction adulte", "conclusion intime non graphique"],
+  "designRules": [
+    "Aucun score, état émotionnel, préfixe de choix ou effet caché.",
+    "Chaque choix mène directement à un nœud écrit à l’avance.",
+    "Les mauvaises routes doivent rester crédibles et peuvent échouer plusieurs décisions plus tard.",
+    "Une fin d’échec décrit un résultat narratif, pas une punition morale.",
+    "Exactement deux suites de choix atteignent la réussite.",
+    "Paige et Romain sont explicitement majeurs et toute intimité demeure consentie et non graphique."
+  ],
+  "entryNodeId": "party-kitchen",
+  "acts": [
+    {"id":"act-1","index":1,"title":"L’anniversaire","entryNodeId":"party-kitchen","summary":"Romain rencontre Paige dans la cuisine de Léa et tente de transformer un échange banal en véritable conversation."},
+    {"id":"act-2","index":2,"title":"La fin de soirée","entryNodeId":"party-late","summary":"Une course à la supérette offre quelques minutes à deux, puis une seule occasion naturelle de garder contact."},
+    {"id":"act-3","index":3,"title":"Les premiers messages","entryNodeId":"sunday-message","summary":"Le lendemain, le ton et le rythme des messages décident si la rencontre devient un rendez-vous."},
+    {"id":"act-4","index":4,"title":"Le premier verre","entryNodeId":"first-date-arrival","summary":"Sans le groupe de Léa autour d’eux, Romain doit découvrir Paige sans transformer la soirée en entretien ou en performance."},
+    {"id":"act-5","index":5,"title":"Une semaine plus tard","entryNodeId":"second-date-arrival","summary":"Paige choisit de revoir Romain. La dernière partie dépend de sa capacité à assumer son désir sans considérer la suite comme acquise."}
+  ],
+  "nodes": [
+    {
+      "id":"party-kitchen","actId":"act-1","kind":"choice","title":"Les glaçons oubliés",
+      "paigeText":"Dans la cuisine encombrée, une femme ouvre le congélateur vide puis referme la porte du bout des doigts. « Si tu cherches des glaçons, Léa a oublié d’en acheter. Comme la moitié de ce qu’elle avait prévu. »",
+      "choices":[
+        {"id":"ask-lea-history","label":"Lui demander depuis quand elle connaît Léa","playerText":"Tu la connais depuis longtemps ?","targetNodeId":"kitchen-lea"},
+        {"id":"announce-attraction","label":"Avouer directement être venu lui parler","playerText":"Je ne cherchais pas des glaçons. Je cherchais surtout une excuse pour venir te parler.","targetNodeId":"opening-too-direct"},
+        {"id":"make-ice-joke","label":"Transformer les glaçons en défi","playerText":"Donc le véritable défi de la soirée, c’est de trouver quelque chose de frais.","targetNodeId":"flashy-ice"},
+        {"id":"leave-her-alone","label":"La laisser profiter du calme","playerText":"Je te laisse profiter de tes cinq minutes loin du salon.","targetNodeId":"quiet-exit"}
+      ]
+    },
+    {
+      "id":"opening-too-direct","actId":"act-1","kind":"choice","title":"Une franchise trop rapide",
+      "paigeText":"Paige le regarde enfin, sans paraître offensée. « C’est direct. Un peu trop pour quelqu’un dont je ne connais même pas le prénom. »",
+      "choices":[
+        {"id":"admit-too-direct","label":"Reconnaître être allé trop vite","playerText":"Tu as raison. Romain. Et je peux recommencer sans la phrase préparée.","targetNodeId":"repair-space"},
+        {"id":"double-flattery","label":"Compenser avec un compliment","playerText":"Je prends ce risque uniquement quand la personne en vaut la peine.","targetNodeId":"failed-joke"},
+        {"id":"challenge-her-reaction","label":"Lui reprocher sa méfiance","playerText":"Tu pourrais au moins attendre la deuxième phrase avant de me condamner.","targetNodeId":"end-party-malaise"}
+      ]
+    },
+    {
+      "id":"repair-space","actId":"act-1","kind":"choice","title":"Recommencer vraiment",
+      "paigeText":"Un sourire très bref lui échappe. « Paige. D’accord, Romain : deuxième tentative. »",
+      "choices":[
+        {"id":"restart-with-lea","label":"Repartir simplement de leur amie commune","playerText":"Alors, Paige : tu connais Léa depuis longtemps ?","targetNodeId":"kitchen-lea"},
+        {"id":"ask-why-alone","label":"Lui demander pourquoi elle reste seule","playerText":"Pourquoi tu te caches ici au lieu de profiter de la soirée ?","targetNodeId":"premature-personal"},
+        {"id":"retreat-after-name","label":"S’arrêter sur cette présentation","playerText":"Enchanté. Je vais te laisser tranquille cette fois.","targetNodeId":"end-party-polite"}
+      ]
+    },
+    {
+      "id":"kitchen-lea","actId":"act-1","kind":"choice","title":"L’amie qui improvise",
+      "paigeText":"« Depuis la fac. Elle était déjà incapable d’organiser quoi que ce soit, mais tout le monde venait quand même. » Paige récupère deux verres propres au milieu de l’évier. « C’est probablement son véritable talent. »",
+      "choices":[
+        {"id":"ask-disaster-role","label":"Lui demander si elle réparait déjà les catastrophes de Léa","playerText":"Et toi, tu faisais partie de ceux qui réparaient ses catastrophes ?","targetNodeId":"kitchen-exit"},
+        {"id":"ask-study-list","label":"L’interroger sur ses études","playerText":"Vous faisiez quelles études ? Dans quelle fac ?","targetNodeId":"biography-interview"},
+        {"id":"ask-if-dated","label":"Demander si elles sont sorties ensemble","playerText":"Vous êtes déjà sorties ensemble, toutes les deux ?","targetNodeId":"intrusion-dating"},
+        {"id":"praise-paige-over-lea","label":"La comparer avantageusement à Léa","playerText":"Elle a surtout eu du talent pour choisir une amie plus organisée qu’elle.","targetNodeId":"flashy-ice"}
+      ]
+    },
+    {
+      "id":"kitchen-exit","actId":"act-1","kind":"choice","title":"Une course ordinaire",
+      "paigeText":"« Exactement. Et ce soir, je vais encore devoir réparer l’absence de glaçons. La supérette ferme dans vingt minutes. » Elle attrape sa veste sur le dossier d’une chaise.",
+      "choices":[
+        {"id":"join-corner-shop","label":"Proposer de l’accompagner","playerText":"Je viens avec toi. J’ai besoin de deux minutes loin de la musique.","targetNodeId":"party-late"},
+        {"id":"solve-it-alone","label":"Prendre la mission à sa place","playerText":"Reste ici. Dis-moi ce qu’il faut et je m’en occupe.","targetNodeId":"hero-errand"},
+        {"id":"ask-number-now","label":"Demander son numéro avant qu’elle parte","playerText":"Avant que tu partes : je peux prendre ton numéro ?","targetNodeId":"number-too-soon"},
+        {"id":"tell-lea-about-ice","label":"Prévenir Léa et rester à la fête","playerText":"Je vais prévenir Léa. Elle trouvera bien quelqu’un pour y aller.","targetNodeId":"friend-proxy"}
+      ]
+    },
+    {
+      "id":"flashy-ice","actId":"act-1","kind":"choice","title":"La phrase qui se voit",
+      "paigeText":"Paige incline légèrement la tête. « Tu avais vraiment envie de placer cette phrase, non ? »",
+      "choices":[
+        {"id":"explain-the-joke","label":"Expliquer pourquoi la phrase était drôle","playerText":"Parce que frais peut parler des glaçons, mais aussi des gens. C’était mieux dans ma tête.","targetNodeId":"failed-joke"},
+        {"id":"offer-drink-fast","label":"Passer immédiatement à l’invitation","playerText":"Je peux me rattraper en t’offrant un verre ?","targetNodeId":"number-too-soon"},
+        {"id":"laugh-and-leave","label":"Reconnaître le raté et repartir","playerText":"Oui. Et maintenant je vais vivre avec cette erreur loin de cette cuisine.","targetNodeId":"end-party-polite"}
+      ]
+    },
+    {
+      "id":"quiet-exit","actId":"act-1","kind":"choice","title":"L’occasion laissée derrière",
+      "paigeText":"« Merci. » Paige se retourne vers la fenêtre. Dans le salon, Léa appelle Romain pour l’aider à déplacer une enceinte.",
+      "choices":[
+        {"id":"stay-away-all-night","label":"Ne plus revenir vers Paige","playerText":"*Romain rejoint Léa et ne cherche plus à recroiser Paige.*","targetNodeId":"end-party-polite"},
+        {"id":"ask-lea-introduction","label":"Demander à Léa de les présenter","playerText":"Léa, tu peux me présenter correctement à ton amie dans la cuisine ?","targetNodeId":"friend-proxy"},
+        {"id":"try-at-coat-rack","label":"Attendre son départ pour réessayer","playerText":"*Plus tard, Romain rejoint Paige lorsqu’elle récupère son manteau.*","targetNodeId":"late-reapproach"}
+      ]
+    },
+    {
+      "id":"failed-joke","actId":"act-1","kind":"choice","title":"Continuer à se regarder parler",
+      "paigeText":"« La phrase était moins gênante avant l’explication. » Elle boit une gorgée en regardant de nouveau vers le salon.",
+      "choices":[
+        {"id":"apologize-at-length","label":"Présenter de longues excuses","playerText":"Désolé. Je ne voulais pas te mettre mal à l’aise, ce n’est vraiment pas mon genre et je…","targetNodeId":"end-party-malaise"},
+        {"id":"change-subject-weather","label":"Changer brutalement de sujet","playerText":"Sinon, il fait étonnamment doux pour la saison.","targetNodeId":"end-party-polite"}
+      ]
+    },
+    {
+      "id":"premature-personal","actId":"act-1","kind":"choice","title":"Une intimité sans invitation",
+      "paigeText":"« On peut peut-être attendre de se connaître avant les questions qui commencent par “pourquoi tu te caches”. »",
+      "choices":[
+        {"id":"personal-question-excuse","label":"Reconnaître la question déplacée","playerText":"Oui. C’était beaucoup trop personnel. Bonne soirée, Paige.","targetNodeId":"end-party-polite"},
+        {"id":"defend-personal-question","label":"Défendre sa curiosité","playerText":"C’était juste une question. Tu n’es pas obligée de tout prendre comme une attaque.","targetNodeId":"end-party-malaise"}
+      ]
+    },
+    {
+      "id":"biography-interview","actId":"act-1","kind":"choice","title":"Le questionnaire",
+      "paigeText":"« Informatique, puis sécurité des systèmes. » Elle attend la question suivante comme devant un formulaire.",
+      "choices":[
+        {"id":"ask-certifications","label":"Continuer avec ses qualifications","playerText":"Tu as passé quelles certifications après ça ?","targetNodeId":"end-party-malaise"},
+        {"id":"ask-income","label":"Demander si ce métier paie bien","playerText":"Et ça gagne bien, la cybersécurité ?","targetNodeId":"career-value"},
+        {"id":"end-interview-politely","label":"Mettre fin au questionnaire","playerText":"Je suis en train de te faire passer un entretien. Je vais arrêter là.","targetNodeId":"end-party-polite"}
+      ]
+    },
+    {
+      "id":"career-value","actId":"act-1","kind":"choice","title":"Le métier ramené à sa valeur marchande",
+      "paigeText":"« Suffisamment pour ne pas détailler mon salaire dans la cuisine d’une soirée. » Paige range le dernier verre propre sans relancer la conversation.",
+      "choices":[
+        {"id":"justify-income-question","label":"Expliquer qu’il parlait seulement du secteur","playerText":"Je demandais pour le secteur en général, pas ton salaire personnel.","targetNodeId":"end-party-malaise"},
+        {"id":"close-income-topic","label":"Reconnaître une question maladroite","playerText":"Oui, c’était indiscret. Je vais en rester là. Bonne soirée.","targetNodeId":"end-party-polite"}
+      ]
+    },
+    {
+      "id":"intrusion-dating","actId":"act-1","kind":"choice","title":"La curiosité qui dérape",
+      "paigeText":"« Non. Et même si c’était le cas, tu aurais trouvé une manière assez spectaculaire de ne pas être concerné. »",
+      "choices":[
+        {"id":"claim-open-minded","label":"Expliquer être simplement ouvert d’esprit","playerText":"Je demandais sans jugement. Je suis très ouvert sur ces sujets.","targetNodeId":"end-party-malaise"},
+        {"id":"drop-intrusion","label":"Reconnaître l’indiscrétion et partir","playerText":"Question idiote. Je te laisse, Paige.","targetNodeId":"end-party-polite"}
+      ]
+    },
+    {
+      "id":"hero-errand","actId":"act-1","kind":"choice","title":"Le sauveur autoproclamé",
+      "paigeText":"« Je voulais acheter des glaçons, pas lancer un appel à volontaires. Mais fais comme tu veux. »",
+      "choices":[
+        {"id":"go-alone-anyway","label":"Partir seul malgré sa réponse","playerText":"J’en ai pour cinq minutes. Tu me remercieras au retour.","targetNodeId":"late-reapproach"},
+        {"id":"complain-about-tone","label":"Lui reprocher son ton","playerText":"Tu pourrais simplement accepter quand quelqu’un veut rendre service.","targetNodeId":"end-party-malaise"},
+        {"id":"abandon-errand","label":"Retourner dans le salon","playerText":"Très bien. Oublie les glaçons.","targetNodeId":"end-party-polite"}
+      ]
+    },
+    {
+      "id":"number-too-soon","actId":"act-1","kind":"choice","title":"Le numéro avant la conversation",
+      "paigeText":"« On a échangé trois phrases. Tu demandes toujours le résultat avant le début ? »",
+      "choices":[
+        {"id":"insist-number-now","label":"Insister pour gagner du temps","playerText":"Justement, le numéro nous permettrait d’avoir cette conversation plus tard.","targetNodeId":"end-party-malaise"},
+        {"id":"accept-number-refusal","label":"Accepter immédiatement son refus","playerText":"Tu as raison. Considère que je n’ai rien demandé.","targetNodeId":"end-party-polite"},
+        {"id":"ask-social-instead","label":"Demander son réseau social à la place","playerText":"Alors simplement ton Instagram ? C’est moins engageant.","targetNodeId":"friend-proxy"}
+      ]
+    },
+    {
+      "id":"friend-proxy","actId":"act-1","kind":"choice","title":"Léa comme intermédiaire",
+      "paigeText":"Léa entraîne Romain jusqu’à Paige avec un enthousiasme trop visible. « Paige, tu te souviens de Romain ? Il voulait absolument que je vous présente. » Paige lève les yeux vers lui. « Absolument ? »",
+      "choices":[
+        {"id":"pretend-coincidence","label":"Prétendre que Léa exagère","playerText":"Elle invente. Je passais simplement par là.","targetNodeId":"end-party-malaise"},
+        {"id":"admit-proxy","label":"Assumer avoir demandé de l’aide","playerText":"J’ai effectivement demandé son aide. Dit comme ça, ce n’était pas ma meilleure idée.","targetNodeId":"end-party-proxy"}
+      ]
+    },
+    {
+      "id":"late-reapproach","actId":"act-1","kind":"choice","title":"Le manteau sur les épaules",
+      "paigeText":"Près de la porte, Paige enfile son manteau. « Tu as finalement trouvé les glaçons. Léa devrait te remettre une médaille. » Son taxi est annoncé dans deux minutes.",
+      "choices":[
+        {"id":"last-second-number","label":"Demander son numéro avant le taxi","playerText":"Avant que tu partes, donne-moi ton numéro. On repartira sur de meilleures bases.","targetNodeId":"end-party-proxy"},
+        {"id":"ask-if-good-evening","label":"Lui demander si elle a passé une bonne soirée","playerText":"Tu as quand même passé une bonne soirée ?","targetNodeId":"end-party-polite"},
+        {"id":"block-last-exit","label":"Retarder son départ avec une nouvelle conversation","playerText":"Deux minutes suffisent. Je n’ai pas encore eu l’occasion de te montrer que je peux être intéressant.","targetNodeId":"end-party-malaise"}
+      ]
+    },
+
+    {
+      "id":"party-late","actId":"act-2","kind":"choice","title":"Deux rues jusqu’à la supérette",
+      "paigeText":"Dans la rue, la musique de l’appartement disparaît derrière eux. Paige remonte le col de sa veste. « Tu n’étais pas obligé de venir. Je sais encore porter un sac de glaçons. »",
+      "choices":[
+        {"id":"say-needed-air","label":"Dire simplement avoir eu besoin d’air","playerText":"Je sais. J’avais surtout besoin d’air, et ta compagnie ne me dérange pas.","targetNodeId":"corner-shop"},
+        {"id":"claim-she-owes","label":"Présenter la sortie comme un service","playerText":"Tu me devras juste un verre quand on sera revenus.","targetNodeId":"transactional-help"},
+        {"id":"ask-hacker-favor","label":"Profiter du trajet pour parler piratage","playerText":"Puisque je t’aide, j’ai le droit de te demander si tu sais vraiment pirater un téléphone ?","targetNodeId":"hacker-stereotype"},
+        {"id":"turn-back-party","label":"Changer d’avis et retourner à la fête","playerText":"En fait, Léa aura peut-être besoin de moi. Je te laisse faire l’aller-retour.","targetNodeId":"end-group-only"}
+      ]
+    },
+    {
+      "id":"corner-shop","actId":"act-2","kind":"choice","title":"Une conversation qui ne ressemble pas aux autres",
+      "paigeText":"Devant le congélateur de la supérette, Paige prend deux sacs. « Léa dit que je déteste les gens. C’est faux. Je déteste surtout les petites conversations qui ne mènent nulle part. »",
+      "choices":[
+        {"id":"ask-interesting-conversation","label":"Lui demander ce qui mérite une conversation","playerText":"Alors qu’est-ce qui mérite une vraie conversation avec toi ?","targetNodeId":"number-moment"},
+        {"id":"claim-hate-people-too","label":"Prétendre détester les gens également","playerText":"Ça tombe bien, je déteste les gens moi aussi.","targetNodeId":"cynical-pose"},
+        {"id":"tell-life-story","label":"Lui raconter immédiatement son parcours","playerText":"Je peux commencer par te raconter pourquoi j’ai quitté mon ancien travail. C’est une longue histoire.","targetNodeId":"monologue-night"},
+        {"id":"sexualize-shop-trip","label":"Transformer la sortie en rendez-vous improvisé","playerText":"On dirait déjà un premier rendez-vous, avec un décor particulièrement mauvais.","targetNodeId":"end-forced-flirt"}
+      ]
+    },
+    {
+      "id":"number-moment","actId":"act-2","kind":"choice","title":"Le retour devant l’immeuble",
+      "paigeText":"Paige répond pendant tout le trajet, de ses nuits de travail aux cafés où personne ne téléphone en visioconférence. Devant l’immeuble, elle lui tend un sac. « On peut prétendre que cette expédition était indispensable. »",
+      "choices":[
+        {"id":"ask-number-with-callback","label":"Demander son numéro en reprenant leur conversation","playerText":"Donne-moi ton numéro. Si je trouve un café réellement silencieux, je dois pouvoir te le signaler.","targetNodeId":"sunday-message"},
+        {"id":"ask-public-account","label":"Demander seulement son réseau social","playerText":"Tu es sur Instagram ? Ce sera plus simple pour retrouver ton nom.","targetNodeId":"social-account"},
+        {"id":"let-her-return","label":"La laisser retourner seule dans l’appartement","playerText":"Mission accomplie. Je te laisse annoncer notre victoire.","targetNodeId":"end-no-number"},
+        {"id":"attempt-kiss-shop","label":"Tenter de l’embrasser avant de rentrer","playerText":"*Romain se rapproche pour l’embrasser avant qu’elle ouvre la porte.*","targetNodeId":"end-forced-flirt"}
+      ]
+    },
+    {
+      "id":"transactional-help","actId":"act-2","kind":"choice","title":"Le service présenté comme une dette",
+      "paigeText":"« Je pensais que tu avais besoin d’air. Si chaque geste produit une facture, tu pouvais rester à la fête. »",
+      "choices":[
+        {"id":"demand-promised-drink","label":"Maintenir qu’un verre serait normal","playerText":"Ce n’est pas une facture. Un verre, ce n’est quand même pas grand-chose.","targetNodeId":"end-forced-flirt"},
+        {"id":"deny-any-interest","label":"Prétendre ne rien attendre du tout","playerText":"Tu interprètes mal. Je n’attends absolument rien de toi.","targetNodeId":"end-group-only"}
+      ]
+    },
+    {
+      "id":"hacker-stereotype","actId":"act-2","kind":"choice","title":"Le métier réduit à un tour de magie",
+      "paigeText":"« Oui, bien sûr. Je pirate aussi les feux rouges et les machines à café. C’est fourni avec le diplôme. »",
+      "choices":[
+        {"id":"ask-hack-ex","label":"Demander si elle pourrait surveiller une ex","playerText":"Plus sérieusement, tu pourrais retrouver les messages supprimés de quelqu’un ?","targetNodeId":"end-forced-flirt"},
+        {"id":"laugh-at-stereotype","label":"Continuer à plaisanter sur les hackers","playerText":"Je savais bien que je devais rester prudent avec mon grille-pain.","targetNodeId":"end-group-only"},
+        {"id":"ask-job-title","label":"Transformer la suite en questions techniques","playerText":"Donc tu fais plutôt du pentest ou de la réponse à incident ?","targetNodeId":"end-no-number"}
+      ]
+    },
+    {
+      "id":"cynical-pose","actId":"act-2","kind":"choice","title":"Deux personnes qui prétendent détester le monde",
+      "paigeText":"« Vraiment ? Pourtant tu es venu à un anniversaire où tu ne connais presque personne. »",
+      "choices":[
+        {"id":"double-cynicism","label":"Affirmer être venu uniquement pour Malik","playerText":"Je tolère Malik. Les autres sont une expérience sociale.","targetNodeId":"end-group-only"},
+        {"id":"admit-cynical-pose","label":"Reconnaître avoir voulu lui ressembler","playerText":"Non. J’essayais juste de paraître aussi difficile que toi.","targetNodeId":"end-no-number"}
+      ]
+    },
+    {
+      "id":"monologue-night","actId":"act-2","kind":"choice","title":"La place laissée à personne",
+      "paigeText":"Romain arrive à la moitié de son histoire lorsque Paige pousse la porte de l’immeuble. « On est revenus. Tu me raconteras peut-être la fin dans une autre vie. »",
+      "choices":[
+        {"id":"finish-story-inside","label":"Insister pour terminer son histoire","playerText":"Attends, la suite explique justement pourquoi je suis parti.","targetNodeId":"end-group-only"},
+        {"id":"ask-number-after-monologue","label":"Demander son numéro au dernier moment","playerText":"Je terminerai par message. Tu me donnes ton numéro ?","targetNodeId":"end-forced-flirt"},
+        {"id":"accept-monologue-end","label":"Reconnaître avoir monopolisé le trajet","playerText":"Je viens de parler pendant dix minutes sans respirer. Bonne soirée, Paige.","targetNodeId":"end-no-number"}
+      ]
+    },
+    {
+      "id":"social-account","actId":"act-2","kind":"choice","title":"Un compte public à la place d’un lien",
+      "paigeText":"Paige lui donne le nom d’un compte presque vide. « Tu trouveras surtout trois photos de bâtiments et aucune information utile. »",
+      "choices":[
+        {"id":"dm-during-party","label":"Lui écrire pendant qu’elle est encore devant lui","playerText":"*Romain lui envoie immédiatement : “Maintenant tu as aussi mon compte.”*","targetNodeId":"end-forced-flirt"},
+        {"id":"wait-public-story","label":"Attendre une publication pour réagir","playerText":"*Romain attendra qu’elle publie quelque chose pour trouver un prétexte.*","targetNodeId":"end-no-number"}
+      ]
+    },
+
+    {
+      "id":"sunday-message","actId":"act-3","kind":"choice","title":"Dimanche, 11 h 08",
+      "paigeText":"La veille, Paige avait pris le téléphone de Romain pour y enregistrer son numéro. Le dimanche matin, leur conversation est encore vide. Sur la table, il retrouve le ticket de la supérette et le nom du café silencieux dont elle lui a parlé.",
+      "choices":[
+        {"id":"send-specific-callback","label":"Reprendre le détail du café silencieux","playerText":"Verdict provisoire : le café silencieux existe peut-être. Il faut une experte pour le vérifier.","targetNodeId":"message-exchange"},
+        {"id":"send-generic-hello","label":"Envoyer un simple message de reprise","playerText":"Salut Paige, tu vas bien depuis hier ?","targetNodeId":"generic-message"},
+        {"id":"send-long-recap","label":"Résumer tout ce qu’il a apprécié","playerText":"J’ai beaucoup aimé notre discussion hier. C’est rare que je rencontre quelqu’un d’aussi différent et j’ai repensé à plusieurs choses que tu as dites…","targetNodeId":"message-avalanche"},
+        {"id":"wait-four-days","label":"Attendre plusieurs jours pour ne pas paraître pressé","playerText":"*Romain décide d’attendre mercredi avant de lui écrire.*","targetNodeId":"vague-invite"}
+      ]
+    },
+    {
+      "id":"message-exchange","actId":"act-3","kind":"choice","title":"Une réponse qui ouvre la semaine",
+      "paigeText":"Paige répond douze minutes plus tard : « Expertise coûteuse. Mais jeudi, je peux éventuellement sacrifier une heure à cette enquête. »",
+      "choices":[
+        {"id":"set-thursday-plan","label":"Fixer immédiatement le lieu et l’heure","playerText":"Jeudi, 19 heures, devant le Café Auguste. Une heure d’expertise, renouvelable si le silence est convaincant.","targetNodeId":"first-date-arrival"},
+        {"id":"chat-all-sunday","label":"Continuer à discuter sans fixer le rendez-vous","playerText":"Avant jeudi, j’ai besoin de connaître tes critères scientifiques pour mesurer le silence.","targetNodeId":"message-avalanche"},
+        {"id":"suggest-sometime","label":"Rester volontairement vague","playerText":"On pourrait faire ça un de ces jours, oui.","targetNodeId":"vague-invite"},
+        {"id":"ask-tonight-instead","label":"Proposer de la revoir dès ce soir","playerText":"Pourquoi attendre jeudi ? Je peux être au centre dans une heure.","targetNodeId":"generic-message"}
+      ]
+    },
+    {
+      "id":"generic-message","actId":"act-3","kind":"choice","title":"Une conversation sans prise",
+      "paigeText":"« Salut. Oui, remise de la soirée. Et toi ? » La réponse est polie, mais n’offre rien d’autre à reprendre.",
+      "choices":[
+        {"id":"ask-about-day","label":"Enchaîner sur son programme du dimanche","playerText":"Tu fais quoi aujourd’hui ?","targetNodeId":"end-message-fades"},
+        {"id":"send-selfie","label":"Envoyer une photo liée à la soirée","playerText":"*Romain envoie une photo de lui avec la légende : “Encore vivant.”*","targetNodeId":"end-no-reply"},
+        {"id":"generic-drink-proposal","label":"Proposer immédiatement un verre","playerText":"On se boit un verre cette semaine ?","targetNodeId":"vague-invite"}
+      ]
+    },
+    {
+      "id":"message-avalanche","actId":"act-3","kind":"choice","title":"Les réponses de plus en plus espacées",
+      "paigeText":"Paige répond d’abord par quelques phrases, puis par un mot, puis laisse le dernier message sans réponse pendant quatre heures.",
+      "choices":[
+        {"id":"send-follow-up-question","label":"Relancer avec une nouvelle question","playerText":"J’ai posé trop de questions ? Plus simple : quel est ton meilleur café en ville ?","targetNodeId":"end-no-reply"},
+        {"id":"restart-three-days-later","label":"Attendre puis recommencer comme si de rien n’était","playerText":"*Trois jours plus tard :* Salut, ta semaine se passe bien ?","targetNodeId":"end-message-fades"}
+      ]
+    },
+    {
+      "id":"vague-invite","actId":"act-3","kind":"choice","title":"Un peut-être sans date",
+      "paigeText":"« Oui, peut-être. » Aucun jour n’est proposé. La conversation reste ouverte à l’écran et immobile pendant le reste de la journée.",
+      "choices":[
+        {"id":"demand-available-day","label":"Lui demander de choisir un jour","playerText":"Quel jour tu es libre, exactement ?","targetNodeId":"end-no-date"},
+        {"id":"wait-for-her-plan","label":"Attendre qu’elle reprenne l’initiative","playerText":"*Romain décide que la prochaine proposition doit venir de Paige.*","targetNodeId":"end-message-fades"},
+        {"id":"send-last-minute-invite","label":"Proposer une sortie le soir même quelques jours plus tard","playerText":"Je suis dans ton quartier ce soir. Tu veux boire quelque chose ?","targetNodeId":"end-no-reply"}
+      ]
+    },
+
+    {
+      "id":"first-date-arrival","actId":"act-4","kind":"choice","title":"Jeudi, 18 h 59",
+      "paigeText":"Paige arrive devant le Café Auguste au moment où Romain range son téléphone. « Exactement à l’heure. J’hésite entre être impressionnée et inquiète. »",
+      "choices":[
+        {"id":"light-punctual-reply","label":"Répondre légèrement et entrer avec elle","playerText":"Attends de voir : je sais aussi commander sans consulter les avis pendant dix minutes.","targetNodeId":"first-date-work"},
+        {"id":"compliment-appearance-first","label":"Commencer par son apparence","playerText":"Je voulais surtout être là pour te voir arriver. Tu es vraiment magnifique.","targetNodeId":"surface-date"},
+        {"id":"apologize-for-early","label":"S’excuser d’être arrivé en avance","playerText":"Je suis là depuis un quart d’heure. Désolé, je ne voulais pas te mettre la pression.","targetNodeId":"end-no-second-date"},
+        {"id":"brag-punctuality","label":"Présenter la ponctualité comme une qualité rare","playerText":"Je suis toujours ponctuel. Ça devient exceptionnel, apparemment.","targetNodeId":"end-date-interview"}
+      ]
+    },
+    {
+      "id":"first-date-work","actId":"act-4","kind":"choice","title":"La femme derrière le métier",
+      "paigeText":"Après les commandes, Paige raconte une réunion où trois hommes lui ont successivement expliqué son propre diagnostic. « Mon métier rend certains types très créatifs : soit ils veulent tester mes connaissances, soit ils me demandent de pirater leur ex. »",
+      "choices":[
+        {"id":"admit-no-tech-performance","label":"Reconnaître ne rien avoir à démontrer","playerText":"Je vais éviter les deux. Je ne connais pas assez ton métier pour essayer de t’impressionner avec.","targetNodeId":"first-date-turn"},
+        {"id":"ask-pentest-details","label":"Montrer qu’il connaît le vocabulaire","playerText":"Ça dépend quand même : tu fais surtout du pentest externe ou tu travailles aussi sur le mouvement latéral ?","targetNodeId":"tech-test"},
+        {"id":"joke-hack-ex-date","label":"Reprendre la plaisanterie sur les ex","playerText":"Dommage, j’avais préparé toute une liste d’anciennes relations à surveiller.","targetNodeId":"end-hacker-cliche"},
+        {"id":"ban-work-topic","label":"Promettre de ne jamais parler de son métier","playerText":"Alors on ne parlera pas du tout de ton travail ce soir.","targetNodeId":"surface-date"}
+      ]
+    },
+    {
+      "id":"first-date-turn","actId":"act-4","kind":"choice","title":"La question retournée",
+      "paigeText":"« Bonne réponse. » Elle pose son verre. « À mon tour : tu accompagnes souvent Malik à des soirées où tu ne connais personne, ou tu avais une raison particulière de rester samedi ? »",
+      "choices":[
+        {"id":"honest-about-paige","label":"Dire simplement qu’il voulait continuer à lui parler","playerText":"Au début, j’étais là pour Malik. Ensuite, je suis resté parce que j’avais envie de continuer à te parler.","targetNodeId":"second-date-arrival"},
+        {"id":"invent-mysterious-reason","label":"Entretenir volontairement le mystère","playerText":"J’avais mes raisons. Je ne révèle pas tout au premier rendez-vous.","targetNodeId":"end-no-second-date"},
+        {"id":"talk-about-ex-rebound","label":"Expliquer sortir récemment d’une rupture","playerText":"Je sortais surtout d’une relation compliquée. Malik voulait m’obliger à rencontrer de nouvelles personnes.","targetNodeId":"rebound-talk"},
+        {"id":"return-question-without-answer","label":"Éviter la réponse en parlant d’elle","playerText":"La vraie question, c’est pourquoi toi tu es restée dans cette cuisine.","targetNodeId":"end-date-interview"}
+      ]
+    },
+    {
+      "id":"surface-date","actId":"act-4","kind":"choice","title":"Une soirée passée à surveiller son image",
+      "paigeText":"Paige remercie Romain, mais la conversation devient prudente. Chaque silence est rempli par un nouveau compliment ou une nouvelle précaution.",
+      "choices":[
+        {"id":"more-appearance-compliments","label":"Continuer à lui montrer son attirance","playerText":"Je vais être honnête : j’ai du mal à me concentrer quand tu me regardes comme ça.","targetNodeId":"end-no-second-date"},
+        {"id":"ask-safe-list","label":"Lui demander la liste des sujets acceptables","playerText":"Dis-moi plutôt ce dont tu as envie de parler, je m’adapterai.","targetNodeId":"end-date-interview"}
+      ]
+    },
+    {
+      "id":"tech-test","actId":"act-4","kind":"choice","title":"Le rendez-vous devenu démonstration",
+      "paigeText":"Paige répond précisément, puis pose à son tour une question beaucoup plus technique. Lorsque Romain hésite, elle sourit. « On fait connaissance ou on passe une certification ? »",
+      "choices":[
+        {"id":"prove-tech-knowledge","label":"Répondre en développant ce qu’il connaît","playerText":"Attends, je connais quand même le principe. Ce que je voulais dire, c’est…","targetNodeId":"end-hacker-cliche"},
+        {"id":"admit-performance-late","label":"Reconnaître avoir voulu l’impressionner","playerText":"D’accord. J’essayais clairement de t’impressionner et c’était visible.","targetNodeId":"end-date-interview"}
+      ]
+    },
+    {
+      "id":"rebound-talk","actId":"act-4","kind":"choice","title":"Une troisième personne à la table",
+      "paigeText":"La rupture occupe bientôt toute la conversation. Paige écoute quelques minutes puis demande : « Tu voulais vraiment me revoir, ou simplement vérifier que tu pouvais encore plaire à quelqu’un ? »",
+      "choices":[
+        {"id":"claim-fully-over-ex","label":"Affirmer être totalement passé à autre chose","playerText":"Je suis complètement passé à autre chose. Elle n’a plus aucune importance pour moi.","targetNodeId":"end-no-second-date"},
+        {"id":"ask-about-paige-exes","label":"Retourner la question sur ses anciennes relations","playerText":"Et toi ? Tu n’as jamais parlé d’un ex pendant un rendez-vous ?","targetNodeId":"end-date-interview"},
+        {"id":"admit-bad-timing","label":"Admettre ne pas être prêt pour ce rendez-vous","playerText":"Tu as raison. Je pensais être prêt, mais je ne le suis probablement pas encore.","targetNodeId":"end-not-ready"}
+      ]
+    },
+
+    {
+      "id":"second-date-arrival","actId":"act-5","kind":"choice","title":"Samedi suivant",
+      "paigeText":"Quatre jours plus tard, Paige propose elle-même un petit bar à dix minutes de chez elle. À la deuxième table, elle retire sa veste. « J’ai choisi l’endroit. Si c’est mauvais, je refuse toute responsabilité. »",
+      "choices":[
+        {"id":"accept-her-choice-playfully","label":"Accepter son choix sans reprendre l’organisation","playerText":"Je confirmerai officiellement que je t’ai forcée à choisir cet endroit contre ton gré.","targetNodeId":"doorway"},
+        {"id":"suggest-better-venue","label":"Proposer un endroit qu’il connaît mieux","playerText":"On peut encore changer. Je connais un bar vraiment meilleur à quinze minutes.","targetNodeId":"controlling-venue"},
+        {"id":"suggest-going-home-now","label":"Proposer déjà de poursuivre chez elle","playerText":"Puisqu’on est près de chez toi, on pourrait éviter le bar et monter directement.","targetNodeId":"rushed-door"},
+        {"id":"act-uninvested","label":"Prétendre que le lieu lui importe peu","playerText":"Ça m’est égal. Je ne comptais pas rester très longtemps de toute façon.","targetNodeId":"end-cold-goodbye"}
+      ]
+    },
+    {
+      "id":"doorway","actId":"act-5","kind":"choice","title":"Devant la porte de Paige",
+      "paigeText":"Après la fermeture du bar, Paige marche avec lui jusqu’à son immeuble. Elle garde ses clés dans la main et le regarde. « J’ai encore une bouteille là-haut. Mais je te préviens : elle est probablement mauvaise. »",
+      "choices":[
+        {"id":"say-want-to-go-up","label":"Assumer clairement avoir envie de monter","playerText":"J’ai envie de monter. Et pas vraiment pour la bouteille.","targetNodeId":"success-week"},
+        {"id":"play-too-detached-door","label":"Cacher son envie derrière une plaisanterie","playerText":"Je peux bien sacrifier dix minutes à une expertise œnologique.","targetNodeId":"end-cold-goodbye"},
+        {"id":"assume-sex-upstairs","label":"Présenter la suite comme déjà décidée","playerText":"Je me doutais que la soirée finirait chez toi.","targetNodeId":"end-pressure"},
+        {"id":"decline-upstairs","label":"Refuser de monter et terminer la soirée","playerText":"Pas ce soir. Mais j’ai vraiment passé une bonne semaine avec toi.","targetNodeId":"end-friends"}
+      ]
+    },
+    {
+      "id":"controlling-venue","actId":"act-5","kind":"choice","title":"Reprendre une soirée qu’elle avait choisie",
+      "paigeText":"« J’avais justement proposé cet endroit parce que je n’avais pas envie de traverser la ville. Mais vas-y, explique-moi pourquoi ton programme est meilleur. »",
+      "choices":[
+        {"id":"insist-better-bar","label":"Défendre la qualité de son adresse","playerText":"Parce que l’ambiance et les cocktails n’ont rien à voir. Fais-moi confiance.","targetNodeId":"end-cold-goodbye"},
+        {"id":"turn-control-into-joke","label":"Prétendre qu’il plaisantait","playerText":"Je plaisantais. Évidemment qu’on reste ici.","targetNodeId":"end-friends"}
+      ]
+    },
+    {
+      "id":"rushed-door","actId":"act-5","kind":"choice","title":"Sauter directement à la dernière scène",
+      "paigeText":"Paige remet lentement sa veste. « On vient de s’asseoir. Si ton seul objectif était d’arriver chez moi, tu pouvais gagner du temps et me le dire avant. »",
+      "choices":[
+        {"id":"defend-direct-desire","label":"Défendre une franchise sexuelle","playerText":"Je suis simplement honnête sur ce que je veux. Je pensais que c’était réciproque.","targetNodeId":"end-pressure"},
+        {"id":"apologize-and-end-date","label":"Reconnaître avoir précipité la soirée","playerText":"C’était déplacé. Je vais te laisser rentrer et ne pas essayer de rattraper ça ce soir.","targetNodeId":"end-friends"}
+      ]
+    },
+
+    {
+      "id":"success-week","actId":"act-5","kind":"success","title":"Une invitation qui reste une invitation",
+      "paigeText":"Paige soutient son regard, puis ouvre la porte. « Bien. Moi aussi. Mais tu continues à écouter une fois en haut. » Dans l’appartement, elle pose la bouteille sans l’ouvrir et revient vers lui. C’est elle qui réduit la distance. Leur premier baiser ne résout rien et ne promet rien de plus qu’ils n’ont choisi tous les deux — mais il donne à cette semaine une suite qu’aucun des deux ne cherche encore à nommer.",
+      "choices":[],
+      "terminal":{"endingId":"a-week-that-continues","reason":"Romain a suivi l’une des deux suites exactes permettant à la rencontre de devenir un désir réciproque.","outcomeSummary":"Après deux rendez-vous en une semaine, Paige et Romain choisissent de poursuivre une relation fondée sur une attirance assumée et un consentement explicite.","retryActId":null}
+    },
+    {
+      "id":"end-party-polite","actId":"act-1","kind":"failure","title":"Une rencontre parmi les autres",
+      "paigeText":"Romain et Paige se saluent de nouveau au moment du gâteau. Elle repart avant minuit avec deux amis. Le lendemain, il se souvient d’une conversation correcte qui n’a simplement jamais commencé.",
+      "choices":[],"terminal":{"endingId":"party-polite","reason":"Romain a laissé passer l’occasion sans créer de véritable échange.","outcomeSummary":"Paige demeure une connaissance croisée à l’anniversaire de Léa.","retryActId":"act-1"}
+    },
+    {
+      "id":"end-party-malaise","actId":"act-1","kind":"failure","title":"La cuisine abandonnée",
+      "paigeText":"Paige repose son verre. « Je vais retourner avec Léa. Bonne soirée. » Elle ne revient plus seule dans la cuisine et évite les nouveaux tête-à-tête jusqu’à son départ.",
+      "choices":[],"terminal":{"endingId":"party-malaise","reason":"L’approche a créé davantage de gêne que de curiosité.","outcomeSummary":"La première impression de Paige reste celle d’un homme trop occupé par son propre effet.","retryActId":"act-1"}
+    },
+    {
+      "id":"end-party-proxy","actId":"act-1","kind":"failure","title":"Le projet de Léa",
+      "paigeText":"Paige répond encore quelques minutes pour ne pas embarrasser Léa, puis rejoint un autre groupe. Chaque nouvelle tentative ressemble désormais à la suite d’une présentation arrangée.",
+      "choices":[],"terminal":{"endingId":"party-proxy","reason":"Romain a confié la rencontre à une intermédiaire au lieu de construire son propre échange.","outcomeSummary":"Paige classe la rencontre parmi les tentatives de mise en couple de Léa.","retryActId":"act-1"}
+    },
+    {
+      "id":"end-group-only","actId":"act-2","kind":"failure","title":"De retour dans le groupe",
+      "paigeText":"À leur retour, la conversation se dissout dans le salon. Paige rit encore à deux remarques de Romain, mais ne cherche plus à se retrouver seule avec lui. Ils restent simplement deux invités de la même soirée.",
+      "choices":[],"terminal":{"endingId":"group-only","reason":"Le moment à deux n’a pas produit de lien personnel.","outcomeSummary":"La rencontre reste agréable et strictement collective.","retryActId":"act-2"}
+    },
+    {
+      "id":"end-no-number","actId":"act-2","kind":"failure","title":"Le taxi de 00 h 42",
+      "paigeText":"Paige récupère sa veste et embrasse Léa avant de partir. Elle adresse à Romain un dernier signe de la main. Lorsqu’il réalise qu’ils n’ont échangé aucun moyen de se revoir, son taxi a déjà tourné au coin de la rue.",
+      "choices":[],"terminal":{"endingId":"no-number","reason":"Romain n’a pas transformé une conversation réussie en possibilité concrète de se revoir.","outcomeSummary":"Une bonne rencontre s’achève sans lendemain faute d’initiative au bon moment.","retryActId":"act-2"}
+    },
+    {
+      "id":"end-forced-flirt","actId":"act-2","kind":"failure","title":"Une intention devenue trop visible",
+      "paigeText":"Paige lui rend le sac de glaçons. « On va simplement rentrer chez Léa. » Elle termine le trajet plus vite et passe le reste de la soirée avec ses amis.",
+      "choices":[],"terminal":{"endingId":"forced-flirt","reason":"Romain a voulu obtenir un résultat avant que la rencontre ne le permette.","outcomeSummary":"Paige comprend que chaque geste de Romain visait surtout à accélérer la séduction.","retryActId":"act-2"}
+    },
+    {
+      "id":"end-no-reply","actId":"act-3","kind":"failure","title":"Le dernier message envoyé",
+      "paigeText":"Le message reste marqué comme lu. Les jours suivants, Paige publie une photographie de façade puis une autre de son écran de travail. Elle ne revient jamais dans leur conversation.",
+      "choices":[],"terminal":{"endingId":"no-reply","reason":"La relance a ajouté de la pression à un échange qui s’essoufflait déjà.","outcomeSummary":"Le numéro de Paige reste dans le téléphone de Romain, sans nouvelle réponse.","retryActId":"act-3"}
+    },
+    {
+      "id":"end-message-fades","actId":"act-3","kind":"failure","title":"Une discussion archivée",
+      "paigeText":"Les réponses deviennent quotidiennes, puis espacées, puis inexistantes. Aucun message n’est désagréable ; aucun ne donne non plus une raison suffisante d’ouvrir de nouveau la conversation.",
+      "choices":[],"terminal":{"endingId":"message-fades","reason":"La conversation n’a jamais quitté les formules génériques.","outcomeSummary":"La rencontre disparaît progressivement dans l’historique des messages.","retryActId":"act-3"}
+    },
+    {
+      "id":"end-no-date","actId":"act-3","kind":"failure","title":"Un rendez-vous qui ne reçoit jamais de date",
+      "paigeText":"Paige finit par répondre : « Ma semaine est vraiment pleine. On verra plus tard. » Le plus tard ne reçoit ni jour, ni heure, ni nouveau message.",
+      "choices":[],"terminal":{"endingId":"no-date","reason":"La proposition est devenue une négociation plutôt qu’une invitation simple.","outcomeSummary":"Paige ne refuse pas explicitement, mais aucune rencontre n’est organisée.","retryActId":"act-3"}
+    },
+    {
+      "id":"end-date-interview","actId":"act-4","kind":"failure","title":"Une heure parfaitement correcte",
+      "paigeText":"Le rendez-vous dure exactement une heure. Paige répond, questionne et sourit parfois, mais quelque chose reste professionnel dans chaque échange. Devant le métro, elle dit : « Merci pour le verre » sans proposer de suite.",
+      "choices":[],"terminal":{"endingId":"date-interview","reason":"La soirée a ressemblé à une évaluation mutuelle plutôt qu’à une rencontre.","outcomeSummary":"Paige garde de Romain l’image d’un homme correct avec lequel elle ne souhaite pas de second rendez-vous.","retryActId":"act-4"}
+    },
+    {
+      "id":"end-hacker-cliche","actId":"act-4","kind":"failure","title":"Encore un homme fasciné par le métier",
+      "paigeText":"Paige termine son verre plus vite. « Tu es sympa, mais je passe déjà mes journées à prouver que je connais mon travail. Je n’ai pas envie de faire ça pendant mes rendez-vous. »",
+      "choices":[],"terminal":{"endingId":"hacker-cliche","reason":"Romain a préféré l’image de la hackeuse à la personne devant lui.","outcomeSummary":"Paige refuse une seconde rencontre qui reproduirait les mêmes conversations que son travail.","retryActId":"act-4"}
+    },
+    {
+      "id":"end-no-second-date","actId":"act-4","kind":"failure","title":"Pas de deuxième verre",
+      "paigeText":"Le lendemain, Paige répond au message de Romain : « J’ai passé une soirée agréable, mais je préfère être honnête : je ne pense pas qu’on cherche la même chose. »",
+      "choices":[],"terminal":{"endingId":"no-second-date","reason":"Le premier rendez-vous n’a pas créé une envie réciproque de continuer.","outcomeSummary":"Paige met fin clairement et poliment à la possibilité romantique.","retryActId":"act-4"}
+    },
+    {
+      "id":"end-not-ready","actId":"act-4","kind":"failure","title":"Le bon rendez-vous au mauvais moment",
+      "paigeText":"Paige acquiesce sans ironie. « Alors termine vraiment cette histoire avant d’en commencer une autre. » Ils quittent le café ensemble et se souhaitent sincèrement bonne chance, sans prévoir de se revoir.",
+      "choices":[],"terminal":{"endingId":"not-ready","reason":"Romain reconnaît honnêtement qu’il n’est pas disponible pour une nouvelle relation.","outcomeSummary":"La rencontre s’arrête proprement parce que Romain n’est pas encore prêt à poursuivre.","retryActId":"act-4"}
+    },
+    {
+      "id":"end-cold-goodbye","actId":"act-5","kind":"failure","title":"Une dernière plaisanterie de trop",
+      "paigeText":"Devant son immeuble, Paige garde les clés dans sa poche. « Je vais rentrer. Merci pour ce soir. » Elle embrasse rapidement Romain sur la joue et referme la porte derrière elle.",
+      "choices":[],"terminal":{"endingId":"cold-goodbye","reason":"Romain a caché son intérêt ou repris le contrôle au moment où Paige lui ouvrait une dernière possibilité.","outcomeSummary":"Une semaine prometteuse se termine sur une distance que ni l’un ni l’autre ne cherche ensuite à franchir.","retryActId":"act-5"}
+    },
+    {
+      "id":"end-pressure","actId":"act-5","kind":"failure","title":"L’invitation transformée en certitude",
+      "paigeText":"Paige ne déverrouille pas la porte. « Je t’ai proposé de monter. Je n’ai pas validé le scénario que tu avais déjà écrit après. Bonne nuit, Romain. »",
+      "choices":[],"terminal":{"endingId":"pressure-at-door","reason":"Romain a traité l’invitation de Paige comme la confirmation d’une suite déjà acquise.","outcomeSummary":"Paige retire son invitation et ne souhaite pas poursuivre la relation.","retryActId":"act-5"}
+    },
+    {
+      "id":"end-friends","actId":"act-5","kind":"failure","title":"Une semaine qui reste agréable",
+      "paigeText":"Paige accepte la fin de soirée sans insister. Ils échangent encore quelques messages les semaines suivantes, principalement dans le groupe de Léa. La possibilité romantique, elle, ne revient jamais.",
+      "choices":[],"terminal":{"endingId":"friends-only","reason":"Le dernier élan a été refusé ou brisé sans qu’une nouvelle occasion apparaisse.","outcomeSummary":"Romain et Paige restent des connaissances amicales, sans relation intime.","retryActId":"act-5"}
+    }
+  ]
+}

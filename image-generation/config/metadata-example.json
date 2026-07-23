@@ -1,0 +1,18 @@
+{
+  "candidate": 1,
+  "image": "paige-canonical-candidate-01-seed-000000.png",
+  "positivePrompt": "Example only: full positive prompt is recorded here.",
+  "negativePrompt": "Example only: full negative prompt is recorded here.",
+  "seed": 0,
+  "checkpoint": "RealVisXL_V5.0_Lightning_fp16.safetensors",
+  "resolution": {"width": 768, "height": 1024},
+  "sampler": "DPM++ SDE",
+  "scheduler": "Karras",
+  "steps": 5,
+  "cfg": 1.5,
+  "durationSeconds": 0.0,
+  "date": "2000-01-01T00:00:00.0000000Z",
+  "comfyuiVersion": "example",
+  "memoryMode": "dynamic",
+  "workflow": "image-generation/workflows/paige-canonical-portrait.json"
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "identityDescription": "Paige is a fictional adult woman, 29 years old, with an unmistakably mature feminine appearance, a softly heart-shaped face, defined but not sharp cheekbones, a delicate jawline, slightly full cheeks, large almond-shaped grey-green eyes with dark limbal rings, a small straight nose with a softly rounded slightly upturned tip, naturally full muted-rose lips with a fuller lower lip, straight dark eyebrows with a subtle arch, warm fair skin with subtle golden undertones and credible natural texture, faint freckles across the bridge of her nose, a small beauty mark just below her left eye, and thick dark chestnut-brown naturally wavy hair.",
+  "defaultAppearance": "Her usual hairstyle is long hair reaching below her chest, with a dense straight fringe just above her eyebrows and a few softer face-framing strands. Her usual makeup is very light and natural: subtle brown eyeliner, mascara, softly flushed cheeks, and muted-rose lips. Her optional default outfit is a fitted black ribbed sleeveless square-neck top beneath a loose open ivory shirt, with small silver hoop earrings and no other visible jewelry.",
+  "checkpoint": "RealVisXL_V5.0_Lightning_fp16.safetensors",
+  "ipAdapterModel": "ip-adapter-plus-face_sdxl_vit-h.safetensors",
+  "ipAdapterSha256": "677ad8860204f7d0bfba12d29e6c31ded9beefdf3e4bbd102518357d31a292c1",
+  "clipVisionModel": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+  "clipVisionSha256": "6ca9667da1ca9e0b0f75e46bb030f7e011f44f86cbfb8d5a36590fcd7507b030",
+  "pluginCommit": "b188a6cb39b512a9c6da7235b880af42c78ccd0d",
+  "resolution": { "width": 768, "height": 1024 },
+  "steps": 5,
+  "cfg": 1.5,
+  "sampler": "dpmpp_sde",
+  "samplerDisplayName": "DPM++ SDE",
+  "scheduler": "karras",
+  "batchSize": 1,
+  "combineEmbeds": "concat",
+  "embedsScaling": "K+V",
+  "negativePrompt": "(octane render, render, drawing, anime, 3d, game character, plastic skin, bad photo, bad photography:1.3), (worst quality, low quality, blurry:1.2), (bad teeth, deformed teeth, deformed lips), (bad anatomy, bad proportions:1.1), (deformed iris, deformed pupils), (deformed eyes, bad eyes), (deformed face, ugly face, bad face), child, teenager, underage, young-looking, hands, visible hands",
+  "references": {
+    "full": "paige/references/study/reference-full.png",
+    "head": "paige/references/study/reference-head.png",
+    "face": "paige/references/study/reference-face.png"
+  },
+  "scenes": [
+    {
+      "id": "A", "slug": "annoyed", "seed": 520001,
+      "sceneDescription": "close portrait, clearly annoyed and unimpressed expression, slightly lowered and subtly drawn-together eyebrows, slightly narrowed eyes, dry direct stare, gently pressed lips, subtle jaw tension, no smile, no friendliness, neutral indoor lighting"
+    },
+    {
+      "id": "B", "slug": "dark-office", "seed": 520002,
+      "sceneDescription": "mid-bust composition in a genuinely dark modern office at night, cool low-key lighting, visible computer screens and subdued office details, fitted black top, serious focused expression, strong separation between subject and dark environment"
+    },
+    {
+      "id": "C", "slug": "outdoor-evening", "seed": 520003,
+      "sceneDescription": "outdoor urban terrace during blue hour, three-quarter angle, dark jacket, realistic environmental depth, candid posture, slightly off-camera gaze, cool evening light with warm distant practical lights"
+    }
+  ]
+}

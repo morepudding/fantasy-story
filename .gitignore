@@ -1,0 +1,12 @@
+node_modules/
+data/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+tools/comfyui/
+image-generation/outputs/
+image-generation/logs/

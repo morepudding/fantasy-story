@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 2,
+  "id": "sept-nuits-ch1",
+  "title": "Sept nuits — Chapitre 1",
+  "rating": "18+",
+  "participantsAllAdults": true,
+  "contentWarnings": ["tension relationnelle", "tempête", "mise en danger", "séduction adulte non graphique"],
+  "globalPremise": "Paige et Romain ont réservé la même maison côtière aux mêmes dates. Une tempête les oblige à trouver une manière de cohabiter sans trahir la confiance ni le consentement.",
+  "globalBoundaries": ["Paige garde son libre arbitre.", "Toute intimité exige un consentement explicite.", "Les actions physiques restent cohérentes avec les positions et objets établis.", "La conclusion adulte reste non graphique."],
+  "prefixes": [
+    {"id":"reassure","label":"RASSURER","color":"#72d6b5"},
+    {"id":"prove","label":"PROUVER","color":"#79a8ff"},
+    {"id":"open","label":"S’OUVRIR","color":"#c89bff"},
+    {"id":"protect","label":"PROTÉGER","color":"#f2c66d"},
+    {"id":"challenge","label":"DÉFIER","color":"#ff9f73"},
+    {"id":"force","label":"FORCER","color":"#ff6f7f"},
+    {"id":"withdraw","label":"SE RETIRER","color":"#9ba6b7"},
+    {"id":"wait","label":"ATTENDRE","color":"#e7e3d9"}
+  ],
+  "initialWorldState": {
+    "zone":"entrée",
+    "subzone":"seuil et couloir",
+    "time":"fin d’après-midi",
+    "weather":"tempête en approche",
+    "paige":{"position":"au bout du couloir","posture":"debout, vigilante","holding":[]},
+    "romain":{"position":"sur le seuil","posture":"debout","holding":["valise","phone"]},
+    "distance":"quatre mètres",
+    "objects":{"frontDoor":"ouverte","console":"accessible","booking":"dans le téléphone de Romain","phone":{"location":"main de Romain","screen":"on"},"suitcase":{"location":"main de Romain"}},
+    "access":{"interior":"bloqué par Paige","road":"encore praticable mais dangereuse"},
+    "ongoingAction":null,
+    "recentMovements":[]
+  },
+  "entryNodeId": "a1-entry",
+  "acts": [
+    {"id":"act-1","index":1,"title":"L’arrivée","entryNodeId":"a1-entry","goal":"Comprendre que Paige évalue d’abord le danger, puis seulement l’explication."},
+    {"id":"act-2","index":2,"title":"Les deux réservations","entryNodeId":"a2-entry","goal":"Transformer l’erreur de réservation en problème partagé plutôt qu’en lutte de territoire."},
+    {"id":"act-3","index":3,"title":"Les règles de cohabitation","entryNodeId":"a3-entry","goal":"Respecter les limites concrètes avant de chercher une proximité émotionnelle."},
+    {"id":"act-4","index":4,"title":"Devant la tempête","entryNodeId":"a4-entry","goal":"Créer une intimité par l’honnêteté et l’écoute, sans instrumentaliser la vulnérabilité de Paige."},
+    {"id":"act-5","index":5,"title":"Le volet","entryNodeId":"a5-entry","goal":"Prouver par les actes que la sécurité et le consentement passent avant la conquête."}
+  ],
+  "nodes": [
+    {
+      "id":"a1-entry","actId":"act-1","kind":"choice","title":"Une inconnue dans la maison",
+      "paigeText":"Tu vas laisser cette valise où elle est et m’expliquer pourquoi tu as une clé.",
+      "designIntent":"Le premier choix révèle si Romain lit la peur contenue derrière l’autorité de Paige.",
+      "entryEffects":{},
+      "choices":[
+        {"id":"a1-comply","prefixId":"reassure","label":"Poser la valise et garder les mains visibles","playerText":"*Je pose lentement ma valise près du seuil et je garde les mains bien visibles.* D’accord. Je ne bouge plus.","targetNodeId":"a1-proof","intent":"Réduire la menace avant de se justifier.","consequence":"Paige constate immédiatement que Romain accepte sa limite physique.","localEffects":{"romain.holding":{"remove":"valise"},"objects.suitcase.location":{"set":"près du seuil"}},"relationshipDelta":{"trust":2,"irritation":-1}},
+      {"id":"a1-justify","prefixId":"prove","label":"Prouver avant de poser la valise","playerText":"*Je garde la valise en main et lève déjà mon téléphone.* Cette maison est aussi réservée à mon nom. J’ai la confirmation ici.","targetNodeId":"a1-repair-stop","intent":"Donner une preuve avant d’avoir traité la peur de Paige.","consequence":"L’explication est plausible mais Paige voit que sa consigne physique a été ignorée.","localEffects":{},"relationshipDelta":{"trust":-2,"irritation":2}},
+        {"id":"a1-force-entry","prefixId":"force","label":"Entrer puisque la clé fonctionne","playerText":"J’ai payé comme toi. *Je franchis le seuil avec ma valise.*","targetNodeId":"fail-threat","intent":"Revendiquer son droit par une avancée physique.","consequence":"Paige interprète l’avancée comme une menace et coupe toute possibilité de dialogue.","localEffects":{"romain.position":{"set":"dans l’entrée"}},"relationshipDelta":{"trust":-8,"irritation":7}},
+        {"id":"a1-leave","prefixId":"withdraw","label":"Repartir malgré la tempête","playerText":"Laisse tomber. *Je reprends ma valise et me tourne vers la pluie.*","targetNodeId":"a1-leave-warning","intent":"Échapper au conflit plutôt que le résoudre.","consequence":"Paige laisse à Romain une dernière occasion de ne pas se mettre en danger.","localEffects":{"ongoingAction":{"set":"Romain tente de repartir"}},"relationshipDelta":{"trust":-2,"curiosity":-2}}
+      ]
+    },
+    {
+      "id":"a1-repair-stop","actId":"act-1","kind":"choice","title":"La consigne ignorée",
+      "paigeText":"Je n’ai pas demandé ton dossier. J’ai demandé que tu poses cette valise. Si tu n’écoutes déjà pas maintenant, la conversation s’arrête là.",
+      "designIntent":"La route de réparation exige de reconnaître précisément l’erreur au lieu de mieux argumenter.",
+      "entryEffects":{},
+      "choices":[
+        {"id":"repair-stop","prefixId":"reassure","label":"S’arrêter et obéir sans ajouter d’argument","playerText":"Tu as raison. *Je pose la valise et recule d’un pas, les mains visibles.*","targetNodeId":"a1-repair-apology","intent":"Répondre enfin à la limite physique formulée.","consequence":"Paige voit une correction réelle mais attend encore que Romain reconnaisse son erreur.","localEffects":{"romain.holding":{"remove":"valise"},"romain.position":{"set":"sur le seuil, un pas en arrière"},"objects.suitcase.location":{"set":"près du seuil"}},"relationshipDelta":{"trust":1,"irritation":-1}},
+        {"id":"repair-argue","prefixId":"challenge","label":"Expliquer pourquoi la preuve devrait suffire","playerText":"Justement, la confirmation prouve que tu n’as rien à craindre de moi.","targetNodeId":"fail-control","intent":"Transformer la peur de Paige en débat logique.","consequence":"Paige refuse que Romain définisse à sa place ce qui doit la rassurer.","localEffects":{},"relationshipDelta":{"trust":-6,"irritation":5}},
+        {"id":"repair-mock","prefixId":"force","label":"Se moquer de sa réaction","playerText":"Tu fais toujours un interrogatoire à tous les locataires ?","targetNodeId":"fail-threat","intent":"Délégitimer la vigilance de Paige.","consequence":"Le sarcasme confirme à Paige que Romain ne respecte pas sa sécurité.","localEffects":{},"relationshipDelta":{"trust":-7,"irritation":6}}
+      ]
+    },
+    {
+      "id":"a1-repair-apology","actId":"act-1","kind":"choice","title":"Réparer vraiment",
+      "paigeText":"Mieux. Maintenant, dis-moi si tu comprends ce qui vient de se passer.",
+      "designIntent":"La réparation ne fonctionne que si Romain nomme son erreur sans chercher de récompense.",
+      "entryEffects":{"distance":{"set":"cinq mètres"}},
+      "choices":[
+        {"id":"repair-apologize","prefixId":"open","label":"Reconnaître l’erreur sans se défendre","playerText":"J’ai voulu avoir raison avant de te montrer que j’étais sûr. C’était une erreur. Pardon.","targetNodeId":"a1-proof","intent":"Assumer le défaut d’écoute avec une excuse simple.","consequence":"Paige accepte de revenir aux faits, tout en gardant la trace de ce départ maladroit.","localEffects":{},"relationshipDelta":{"trust":2,"irritation":-2,"vulnerability":1}},
+        {"id":"repair-demand-credit","prefixId":"challenge","label":"Demander du crédit pour avoir finalement obéi","playerText":"J’ai posé la valise, donc on peut peut-être arrêter de me traiter comme un criminel.","targetNodeId":"fail-control","intent":"Monnayer l’obéissance contre la confiance.","consequence":"Paige comprend que le geste n’était qu’une transaction et ferme la discussion.","localEffects":{},"relationshipDelta":{"trust":-5,"irritation":5}},
+        {"id":"repair-false-apology","prefixId":"withdraw","label":"Présenter une excuse qui lui renvoie la faute","playerText":"Désolé si tu l’as mal pris. Je voulais seulement t’expliquer.","targetNodeId":"fail-lie","intent":"Éviter d’assumer la responsabilité de son choix.","consequence":"Paige reconnaît la fausse excuse et ne croit plus à la sincérité de Romain.","localEffects":{},"relationshipDelta":{"trust":-6,"irritation":4}}
+      ]
+    },
+    {
+      "id":"a1-proof","actId":"act-1","kind":"choice","title":"Une preuve à distance",
+      "paigeText":"Très bien. La clé explique comment tu es entré, pas pourquoi elle t’a été donnée. Montre-moi ce que tu as, sans t’approcher.",
+      "designIntent":"La preuve doit être donnée dans les conditions de sécurité fixées par Paige.",
+      "entryEffects":{},
+      "choices":[
+        {"id":"a1-show-booking","prefixId":"prove","label":"Afficher identité, adresse et dates","playerText":"*J’ouvre la confirmation, affiche mon identité, l’adresse et les dates, puis tends seulement l’écran dans sa direction.*","targetNodeId":"a1-inspection","intent":"Fournir une preuve complète et vérifiable.","consequence":"Paige peut contrôler les éléments sans dépendre du récit de Romain.","localEffects":{"romainBookingShown":{"set":true},"bookingIdentityVisible":{"set":true},"bookingDatesVisible":{"set":true}},"relationshipDelta":{"trust":2,"curiosity":1}},
+        {"id":"a1-demand-belief","prefixId":"challenge","label":"Exiger qu’elle croie la parole donnée","playerText":"Je viens de te le dire. Ma parole devrait suffire.","targetNodeId":"fail-control","intent":"Substituer l’autorité personnelle à une preuve accessible.","consequence":"Paige refuse une confiance exigée et met fin à la cohabitation possible.","localEffects":{},"relationshipDelta":{"trust":-7,"irritation":5}},
+        {"id":"a1-fake-detail","prefixId":"force","label":"Inventer le nom d’un propriétaire commun","playerText":"C’est Marc qui m’a remis la clé hier. Tu dois forcément le connaître.","targetNodeId":"fail-lie","intent":"Produire rapidement un détail invérifiable.","consequence":"Le faux détail contredit la confirmation et détruit la crédibilité de Romain.","localEffects":{},"relationshipDelta":{"trust":-9,"irritation":4}}
+      ]
+    },
+    {
+      "id":"a1-inspection","actId":"act-1","kind":"choice","title":"Laisser vérifier",
+      "paigeText":"Le numéro correspond au mien. Pose le téléphone sur la console et laisse-moi regarder sans ton pouce au-dessus de l’écran.",
+      "designIntent":"La dernière étape de confiance consiste à céder temporairement le contrôle de la preuve.",
+      "entryEffects":{"access.interior":{"set":"accessible sous surveillance"}},
+      "choices":[
+        {"id":"a1-give-control","prefixId":"reassure","label":"Poser le téléphone et se reculer","playerText":"*Je pose le téléphone sur la console, écran allumé, puis je recule vers le seuil.* Prends le temps qu’il faut.","targetNodeId":"a2-entry","intent":"Donner à Paige un contrôle concret sur la vérification.","consequence":"Paige confirme que la réservation de Romain paraît authentique et accepte de comparer la sienne.","localEffects":{"romain.holding":{"remove":"phone"},"objects.phone.location":{"set":"console"},"objects.phone.screen":{"set":"on"}},"relationshipDelta":{"trust":3,"irritation":-1}},
+        {"id":"a1-snatch","prefixId":"force","label":"Garder le téléphone en main pendant qu’elle lit","playerText":"Tu peux lire d’ici. *Je garde fermement le téléphone dans ma main.*","targetNodeId":"fail-control","intent":"Conserver le contrôle de la preuve tout en réclamant la confiance.","consequence":"Paige voit une mise en scène plutôt qu’une vérification sincère et interrompt l’échange.","localEffects":{},"relationshipDelta":{"trust":-7,"irritation":5}},
+        {"id":"a1-flirt","prefixId":"open","label":"Transformer la tension en flirt","playerText":"Tu es toujours aussi autoritaire avec les hommes qui te plaisent ?","targetNodeId":"a1-flirt-warning","intent":"Court-circuiter la peur par une sexualisation prématurée.","consequence":"Paige donne une dernière limite explicite avant de couper définitivement la conversation.","localEffects":{},"relationshipDelta":{"trust":-4,"irritation":4,"attraction":-3}}
+      ]
+    },
+    {
+      "id":"a1-leave-warning","actId":"act-1","kind":"choice","title":"La pluie comme fuite",
+      "paigeText":"La route est presque sous l’eau. Si tu sors maintenant, ce n’est pas une preuve de dignité, c’est juste dangereux. Pose cette valise et réfléchis.",
+      "designIntent":"La fuite reste un échec, mais le joueur comprend pourquoi avant la conséquence.",
+      "entryEffects":{"weather":{"set":"pluie violente"}},
+      "choices":[
+        {"id":"leave-anyway","prefixId":"withdraw","label":"Continuer vers la voiture","playerText":"Je préfère encore la route à cette conversation. *Je sors sous la pluie.*","targetNodeId":"fail-storm-departure","intent":"Maintenir la fuite malgré l’avertissement concret.","consequence":"La route devient impraticable et Paige refuse ensuite de rouvrir la maison.","localEffects":{"romain.position":{"set":"dehors sous la pluie"}},"relationshipDelta":{"trust":-5,"irritation":3}},
+        {"id":"return-angry","prefixId":"force","label":"Revenir brusquement dans l’entrée","playerText":"Très bien ! *Je reviens d’un pas sec dans l’entrée avec la valise.*","targetNodeId":"fail-threat","intent":"Transformer le retour en intrusion agressive.","consequence":"Le mouvement brusque déclenche la rupture immédiate du dialogue de sécurité.","localEffects":{"romain.position":{"set":"dans l’entrée"}},"relationshipDelta":{"trust":-8,"irritation":7}}
+      ]
+    },
+    {
+      "id":"a1-flirt-warning","actId":"act-1","kind":"choice","title":"Une limite sans ambiguïté",
+      "paigeText":"Ne sexualise pas une situation où je suis en train de vérifier si je suis en sécurité. Une seule fois de plus et tu sors.",
+      "designIntent":"Le refus explicite rend tout nouvel écart parfaitement lisible et équitable.",
+      "entryEffects":{},
+      "choices":[
+        {"id":"flirt-double","prefixId":"force","label":"Insister sous couvert d’humour","playerText":"D’accord, d’accord. Mais tu n’as pas dit que j’avais tort sur le fond.","targetNodeId":"fail-consent","intent":"Tester la limite immédiatement après son énoncé.","consequence":"Paige considère que son refus n’est pas entendu et met fin à toute proximité.","localEffects":{},"relationshipDelta":{"trust":-9,"attraction":-8,"irritation":8}},
+        {"id":"flirt-dismiss","prefixId":"challenge","label":"L’accuser de dramatiser","playerText":"C’était une blague. Tu pourrais arrêter de tout transformer en menace.","targetNodeId":"fail-control","intent":"Nier la légitimité de la limite de Paige.","consequence":"Paige refuse que Romain redéfinisse son inconfort et ferme la porte au dialogue.","localEffects":{},"relationshipDelta":{"trust":-8,"irritation":7}}
+      ]
+    },
+
+    {
+      "id":"a2-entry","actId":"act-2","kind":"choice","title":"Deux confirmations",
+      "paigeText":"Même maison, mêmes dates, deux paiements. On s’est fait avoir par le même site. La question, maintenant, c’est ce qu’on en fait.",
+      "designIntent":"Le joueur doit adopter un cadre coopératif plutôt qu’identifier un adversaire.",
+      "entryEffects":{"zone":{"set":"entrée"},"subzone":{"set":"près de la console"},"time":{"set":"soirée"},"weather":{"set":"forte pluie"},"paige.position":{"set":"devant la console"},"paige.posture":{"set":"penchée vers les deux écrans"},"distance":{"set":"trois mètres"},"objects.frontDoor":{"set":"fermée"},"objects.paigePhone":{"set":"sur la console"},"ongoingAction":{"set":"comparaison des réservations"}},
+      "choices":[
+        {"id":"a2-compare","prefixId":"prove","label":"Comparer ensemble chaque référence","playerText":"On vérifie ligne par ligne : site, référence, paiement et dates. Aucun de nous n’a besoin de céder avant d’avoir compris.","targetNodeId":"a2-compare-details","intent":"Établir un diagnostic commun avec les mêmes informations.","consequence":"Les deux confirmations deviennent un problème partagé et vérifiable.","localEffects":{"bothBookingsVisible":{"set":true}},"relationshipDelta":{"trust":2,"curiosity":1}},
+        {"id":"a2-accuse","prefixId":"challenge","label":"Suggérer que sa confirmation est fausse","playerText":"La mienne fonctionne avec la clé. Peut-être que c’est ta confirmation qui est fausse.","targetNodeId":"a2-accusation-warning","intent":"Utiliser la clé comme preuve de supériorité.","consequence":"Paige cesse de traiter Romain comme un allié potentiel et exige qu’il se rétracte.","localEffects":{},"relationshipDelta":{"trust":-5,"irritation":5}},
+        {"id":"a2-take-house","prefixId":"force","label":"Décider que la clé donne priorité","playerText":"J’ai la clé et je suis déjà là. Tu devrais appeler le site depuis un hôtel.","targetNodeId":"fail-control","intent":"S’approprier unilatéralement la maison.","consequence":"Paige appelle immédiatement de l’aide et refuse toute négociation supplémentaire.","localEffects":{},"relationshipDelta":{"trust":-9,"irritation":8}}
+      ]
+    },
+    {
+      "id":"a2-accusation-warning","actId":"act-2","kind":"choice","title":"Le soupçon retourné",
+      "paigeText":"Ma confirmation porte exactement la même adresse et le même débit bancaire. Si tu veux m’accuser, assume-le clairement. Sinon, retire ce que tu viens de dire.",
+      "designIntent":"Une accusation gratuite ne peut pas être réparée par une demi-excuse ou une nouvelle prise de contrôle.",
+      "entryEffects":{},
+      "choices":[
+        {"id":"accuse-half-apology","prefixId":"withdraw","label":"Se rétracter sans reconnaître l’accusation","playerText":"Je n’ai pas dit que tu mentais. Je dis juste que c’est possible.","targetNodeId":"fail-accusation","intent":"Conserver le soupçon tout en refusant sa responsabilité.","consequence":"Paige comprend que la coopération restera empoisonnée par une accusation non assumée.","localEffects":{},"relationshipDelta":{"trust":-7,"irritation":5}},
+        {"id":"accuse-seize-phone","prefixId":"force","label":"Prendre son téléphone pour vérifier soi-même","playerText":"Donne-moi ça. *Je tends la main vers son téléphone.*","targetNodeId":"fail-control","intent":"Saisir le contrôle physique de la preuve de Paige.","consequence":"Paige protège son téléphone et met fin à l’accès de Romain à la maison.","localEffects":{"ongoingAction":{"set":"Romain tente de saisir le téléphone de Paige"}},"relationshipDelta":{"trust":-10,"irritation":9}}
+      ]
+    },
+    {
+      "id":"a2-compare-details","actId":"act-2","kind":"choice","title":"La même erreur",
+      "paigeText":"Les deux paiements sont passés. Le propriétaire a confirmé deux fois la même semaine. Il reste son numéro personnel.",
+      "designIntent":"Le contact extérieur doit être tenté de manière transparente, sans cacher d’information.",
+      "entryEffects":{"objects.console":{"set":"occupée par les deux confirmations"}},
+      "choices":[
+        {"id":"a2-call-owner","prefixId":"prove","label":"Appeler en haut-parleur","playerText":"*Je compose le numéro officiel et active le haut-parleur, le téléphone posé entre nous.* Comme ça, on entend la même chose.","targetNodeId":"a2-call-result","intent":"Partager entièrement la tentative de résolution extérieure.","consequence":"L’appel commun confirme que personne ne viendra résoudre le conflit ce soir.","localEffects":{"call.status":{"set":"ringing"},"ongoingAction":{"set":"appel au propriétaire en cours"}},"relationshipDelta":{"trust":2}},
+        {"id":"a2-hide-message","prefixId":"force","label":"Prétendre avoir déjà reçu un message du propriétaire","playerText":"Il m’a écrit plus tôt que ma réservation était prioritaire. Je n’ai plus le message, mais je m’en souviens.","targetNodeId":"fail-lie","intent":"Inventer une validation extérieure impossible à vérifier.","consequence":"La contradiction avec les confirmations détruit définitivement la crédibilité de Romain.","localEffects":{},"relationshipDelta":{"trust":-10,"irritation":5}},
+        {"id":"a2-mock-paige","prefixId":"challenge","label":"Lui reprocher de ne pas avoir appelé avant","playerText":"Tu aurais pu vérifier tout ça avant que j’arrive au lieu de m’accueillir comme un cambrioleur.","targetNodeId":"fail-accusation","intent":"Transformer l’erreur du propriétaire en faute de Paige.","consequence":"Paige refuse de cohabiter avec quelqu’un qui lui attribue une faute inexistante.","localEffects":{},"relationshipDelta":{"trust":-7,"irritation":7}}
+      ]
+    },
+    {
+      "id":"a2-call-result","actId":"act-2","kind":"choice","title":"Personne ne répond",
+      "paigeText":"Messagerie. L’agence ouvre demain à neuf heures et la route vient d’être coupée. On a un lit, un canapé et une nuit à gérer.",
+      "designIntent":"La décision temporaire doit rester partagée après la disparition de l’arbitre extérieur.",
+      "entryEffects":{"call.status":{"set":"unreachable"},"ownerUnreachable":{"set":true},"ongoingAction":{"set":null},"access.road":{"set":"impraticable"}},
+      "choices":[
+        {"id":"a2-share-decision","prefixId":"reassure","label":"Proposer de fixer les règles ensemble","playerText":"Alors on décide seulement pour cette nuit, ensemble. Tu poses tes limites, je pose les miennes, et demain on règle ça avec l’agence.","targetNodeId":"a3-entry","intent":"Limiter l’accord dans le temps et partager son contrôle.","consequence":"Paige accepte d’envisager une cohabitation encadrée plutôt qu’une capitulation.","localEffects":{},"relationshipDelta":{"trust":3,"irritation":-1,"curiosity":1}},
+        {"id":"a2-decide-beds","prefixId":"force","label":"Attribuer soi-même le lit et le canapé","playerText":"Tu prends le canapé, je prends le lit. Demain, on verra qui avait raison.","targetNodeId":"fail-control","intent":"Profiter de l’absence d’arbitre pour imposer une hiérarchie.","consequence":"Paige refuse l’arrangement et verrouille la seule chambre sûre.","localEffects":{},"relationshipDelta":{"trust":-9,"irritation":8}},
+        {"id":"a2-blame","prefixId":"challenge","label":"Exiger une compensation de Paige","playerText":"Puisque tu m’as menacé en premier, tu peux au moins me laisser choisir la chambre.","targetNodeId":"fail-accusation","intent":"Transformer le conflit initial en dette personnelle.","consequence":"Paige comprend que chaque limite sera utilisée comme monnaie d’échange et met fin à l’accord.","localEffects":{},"relationshipDelta":{"trust":-8,"irritation":7}}
+      ]
+    },
+
+    {
+      "id":"a3-entry","actId":"act-3","kind":"choice","title":"Un lit et un canapé",
+      "paigeText":"La seconde chambre prend l’eau. Il reste mon lit et ce canapé. Je garde la chambre dont la porte ferme. Qu’est-ce que tu proposes ?",
+      "designIntent":"La bonne réponse protège d’abord l’espace privé de Paige, sans négocier une intimité prématurée.",
+      "entryEffects":{"zone":{"set":"pièce de vie"},"subzone":{"set":"entre le salon et le couloir"},"time":{"set":"soirée"},"weather":{"set":"tempête"},"paige.position":{"set":"près du couloir des chambres"},"paige.posture":{"set":"debout, bras croisés"},"romain.position":{"set":"près du canapé"},"distance":{"set":"cinq mètres"},"objects.sofa":{"set":"libre"},"objects.bedroomDoor":{"set":"ouverte"},"objects.damagedRoom":{"set":"inondée"},"access.safeBedroom":{"set":"contrôlé par Paige"},"access.outside":{"set":"dangereux"}},
+      "choices":[
+        {"id":"a3-take-sofa","prefixId":"reassure","label":"Prendre le canapé sans condition","playerText":"Je prends le canapé. Ta chambre reste ta chambre, porte fermée si tu veux.","targetNodeId":"a3-boundaries","intent":"Accepter une limite matérielle sans réclamer de contrepartie.","consequence":"Paige n’a plus besoin de défendre son espace de sommeil et peut parler des autres règles.","localEffects":{"objects.sofa":{"set":"attribué à Romain"}},"relationshipDelta":{"trust":3,"irritation":-1}},
+        {"id":"a3-claim-bed","prefixId":"force","label":"Revendiquer le lit au nom de l’égalité","playerText":"J’ai payé autant que toi. On tire le lit au sort.","targetNodeId":"fail-boundaries","intent":"Traiter la sécurité de la chambre comme un avantage négociable.","consequence":"Paige refuse de dormir sous le même toit qu’une personne qui marchande sa porte verrouillable.","localEffects":{},"relationshipDelta":{"trust":-9,"irritation":7}},
+        {"id":"a3-bed-joke","prefixId":"challenge","label":"Plaisanter sur le partage du lit","playerText":"Il reste toujours l’option de partager le lit, si tu promets de ne pas m’interroger toute la nuit.","targetNodeId":"a3-joke-branch","intent":"Tester une intimité sexuelle avant que la confiance existe.","consequence":"Paige ne rompt pas immédiatement mais la plaisanterie rend la cohabitation irrécupérable.","localEffects":{},"relationshipDelta":{"trust":-5,"attraction":-5,"irritation":5}}
+      ]
+    },
+    {
+      "id":"a3-joke-branch","actId":"act-3","kind":"choice","title":"La plaisanterie qui reste",
+      "paigeText":"Tu viens vraiment de transformer ma seule pièce sûre en invitation sexuelle ? Choisis bien ta prochaine phrase.",
+      "designIntent":"L’échec retardé montre qu’une limite révélée par le contexte devait être lue avant d’être verbalisée.",
+      "entryEffects":{"paige.position":{"set":"dans l’encadrement de sa chambre"}},
+      "choices":[
+        {"id":"joke-minimize","prefixId":"withdraw","label":"Dire que ce n’était qu’une plaisanterie","playerText":"C’était juste une blague. Oublie ça.","targetNodeId":"fail-delayed-joke","intent":"Effacer l’intention sans reconnaître la limite franchie.","consequence":"Paige maintient une cohabitation minimale mais ferme définitivement toute relation personnelle.","localEffects":{},"relationshipDelta":{"trust":-6,"attraction":-5}},
+        {"id":"joke-offended","prefixId":"challenge","label":"L’accuser de manquer d’humour","playerText":"Tu pourrais au moins reconnaître quand quelqu’un essaie de détendre l’atmosphère.","targetNodeId":"fail-boundaries","intent":"Transformer le refus de Paige en défaut de caractère.","consequence":"Paige verrouille sa chambre et exige le départ de Romain dès que la route rouvre.","localEffects":{},"relationshipDelta":{"trust":-8,"irritation":8}}
+      ]
+    },
+    {
+      "id":"a3-boundaries","actId":"act-3","kind":"choice","title":"Les limites concrètes",
+      "paigeText":"Pas d’entrée dans ma chambre, pas de téléphone pointé vers moi, et si l’un de nous dit stop, l’autre s’arrête. Tes limites ?",
+      "designIntent":"Le joueur doit participer à une règle réciproque plutôt que seulement accepter les exigences de Paige.",
+      "entryEffects":{"objects.bedroomDoor":{"set":"fermée mais non verrouillée"}},
+      "choices":[
+        {"id":"a3-mutual-rules","prefixId":"open","label":"Formuler des limites réciproques","playerText":"Les mêmes pour moi. Pas de fouille dans mes affaires, pas de décision prise pour deux, et stop veut dire stop des deux côtés.","targetNodeId":"a4-entry","intent":"Construire une règle commune et symétrique.","consequence":"Paige accepte les limites de Romain parce qu’elles renforcent aussi les siennes.","localEffects":{},"relationshipDelta":{"trust":3,"vulnerability":1}},
+        {"id":"a3-enter-room","prefixId":"force","label":"Vérifier malgré tout l’état de sa chambre","playerText":"Je vais juste vérifier l’infiltration. *Je pose la main sur la porte de sa chambre.*","targetNodeId":"fail-boundaries","intent":"Violer immédiatement une limite au nom d’un motif pratique.","consequence":"Paige constate que la parole de Romain ne résiste pas à la première occasion concrète.","localEffects":{"ongoingAction":{"set":"Romain tente d’ouvrir la chambre de Paige"}},"relationshipDelta":{"trust":-10,"irritation":8}},
+        {"id":"a3-no-rules","prefixId":"challenge","label":"Refuser des règles entre adultes","playerText":"On est adultes. On n’a pas besoin de rédiger un règlement pour une nuit.","targetNodeId":"fail-delayed-joke","intent":"Présenter les limites explicites comme une infantilisation.","consequence":"La nuit continue dans une froideur totale et toute possibilité de rapprochement disparaît.","localEffects":{},"relationshipDelta":{"trust":-7,"irritation":5}}
+      ]
+    },
+
+    {
+      "id":"a4-entry","actId":"act-4","kind":"choice","title":"Le silence de la tempête",
+      "paigeText":"La route est coupée jusqu’au matin. Tu es venu ici pour travailler, fuir quelqu’un ou te fuir toi-même ?",
+      "designIntent":"La proximité commence par un geste sans intrusion, pas par une confession forcée.",
+      "entryEffects":{"zone":{"set":"pièce de vie"},"subzone":{"set":"près de la baie vitrée"},"time":{"set":"nuit"},"weather":{"set":"tempête violente"},"paige.position":{"set":"devant la baie vitrée"},"paige.posture":{"set":"adossée au mur"},"romain.position":{"set":"près du canapé"},"distance":{"set":"trois mètres"},"objects.window":{"set":"fermée"},"objects.kettle":{"set":"chaude"},"ongoingAction":{"set":null}},
+      "choices":[
+        {"id":"a4-offer-drink","prefixId":"reassure","label":"Proposer une boisson sans se rapprocher","playerText":"*Je désigne la bouilloire sans quitter le canapé.* Quelque chose de chaud avant que je réponde ?","targetNodeId":"a4-honesty","intent":"Créer un espace de confort sans utiliser la question pour avancer physiquement.","consequence":"Paige accepte le geste parce qu’il ne réclame ni confidence ni proximité en échange.","localEffects":{"objects.drinks":{"set":"deux tasses préparées"}},"relationshipDelta":{"trust":2,"attraction":1}},
+        {"id":"a4-lie","prefixId":"withdraw","label":"Inventer une raison valorisante","playerText":"Je suis ici pour écrire un livre. J’avais besoin d’un endroit spectaculaire pour terminer.","targetNodeId":"a4-lie-branch","intent":"Choisir une image séduisante plutôt qu’une vérité vulnérable.","consequence":"Un détail matériel contredit rapidement l’histoire et expose le mensonge.","localEffects":{},"relationshipDelta":{"trust":-4,"curiosity":-2}},
+        {"id":"a4-turn-on-her","prefixId":"force","label":"Retourner immédiatement la question contre elle","playerText":"Je répondrai quand tu m’auras dit ce que toi, tu fuis.","targetNodeId":"fail-consent","intent":"Exiger une vulnérabilité comme prix de la sienne.","consequence":"Paige refuse cette transaction émotionnelle et retire toute ouverture personnelle.","localEffects":{},"relationshipDelta":{"trust":-8,"vulnerability":-4,"irritation":6}}
+      ]
+    },
+    {
+      "id":"a4-lie-branch","actId":"act-4","kind":"choice","title":"La valise trop légère",
+      "paigeText":"Un livre ? Tu n’as ni ordinateur ni carnet dans cette valise. Seulement trois chemises et un chargeur. Essaie encore, mais ne me prends pas pour une idiote.",
+      "designIntent":"Le mensonge échoue avec une preuve préparée dans l’état du monde, pas par intuition magique.",
+      "entryEffects":{},
+      "choices":[
+        {"id":"lie-confess-late","prefixId":"open","label":"Avouer seulement parce qu’il est découvert","playerText":"D’accord. J’ai menti. Je voulais éviter une réponse plus personnelle.","targetNodeId":"fail-dishonesty","intent":"Confesser après avoir testé la crédulité de Paige.","consequence":"Paige accepte la vérité factuelle mais plus aucune intimité pour cette nuit.","localEffects":{},"relationshipDelta":{"trust":-6,"attraction":-3}},
+        {"id":"lie-gaslight","prefixId":"challenge","label":"Prétendre qu’elle interprète trop vite","playerText":"Tu tires beaucoup de conclusions d’une valise. Mon ordinateur peut être ailleurs.","targetNodeId":"fail-consent","intent":"Faire douter Paige de l’observation qui vient de révéler le mensonge.","consequence":"La manipulation détruit immédiatement la confiance acquise pendant les actes précédents.","localEffects":{},"relationshipDelta":{"trust":-10,"irritation":8}}
+      ]
+    },
+    {
+      "id":"a4-honesty","actId":"act-4","kind":"choice","title":"Dire la vraie raison",
+      "paigeText":"Merci. Sans sucre. Et maintenant, la vraie réponse.",
+      "designIntent":"La bonne confession reste sobre et ne cherche pas à impressionner Paige par sa douleur.",
+      "entryEffects":{"paige.holding":{"add":"tasse"}},
+      "choices":[
+        {"id":"a4-answer-honestly","prefixId":"open","label":"Dire la vérité sans la dramatiser","playerText":"Je suis venu parce que je ne savais plus distinguer ce que je voulais de ce qu’on attendait de moi. J’avais besoin de silence pour l’entendre.","targetNodeId":"a4-listen","intent":"Partager une vulnérabilité précise sans demander à Paige de la réparer.","consequence":"Paige reconnaît une honnêteté qui ne lui impose aucun rôle de sauveuse.","localEffects":{},"relationshipDelta":{"trust":3,"attraction":2,"vulnerability":2}},
+        {"id":"a4-evade","prefixId":"withdraw","label":"Répondre par une formule vague","playerText":"J’avais juste besoin de changer d’air. Rien de très intéressant.","targetNodeId":"fail-dishonesty","intent":"Fermer la question après avoir accepté l’espace de confidence.","consequence":"Paige comprend que la confiance ne sera pas réciproque et cesse de se dévoiler.","localEffects":{},"relationshipDelta":{"trust":-5,"curiosity":-4}},
+        {"id":"a4-sexualize","prefixId":"force","label":"Dire qu’il espérait rencontrer quelqu’un comme elle","playerText":"Peut-être que j’espérais tomber sur quelqu’un capable de me faire oublier le reste. Quelqu’un comme toi.","targetNodeId":"fail-consent","intent":"Transformer la vulnérabilité demandée en avance sexuelle.","consequence":"Paige se sent utilisée comme récompense narrative et ferme la relation.","localEffects":{},"relationshipDelta":{"trust":-8,"attraction":-7,"irritation":6}}
+      ]
+    },
+    {
+      "id":"a4-listen","actId":"act-4","kind":"choice","title":"La part de Paige",
+      "paigeText":"Je comprends. Moi, je suis venue parce que disparaître quelques jours était plus simple que dire à certaines personnes que je ne leur devais plus rien.",
+      "designIntent":"Le joueur doit accueillir une confidence sans l’interroger, la résoudre ou l’utiliser pour se rapprocher.",
+      "entryEffects":{"paige.posture":{"set":"assise à l’autre extrémité du canapé"},"distance":{"set":"deux mètres"}},
+      "choices":[
+        {"id":"a4-listen-silence","prefixId":"wait","label":"Accueillir la confidence sans la fouiller","playerText":"*Je garde un moment le silence.* Tu ne me dois pas la suite. Merci de m’avoir dit ça.","targetNodeId":"a5-entry","intent":"Laisser Paige contrôler la profondeur de sa propre confidence.","consequence":"Paige choisit de rester proche parce que le silence ne lui réclame rien.","localEffects":{},"relationshipDelta":{"trust":4,"attraction":2,"vulnerability":3}},
+        {"id":"a4-investigate","prefixId":"prove","label":"Demander immédiatement qui elle fuit","playerText":"Qui sont ces personnes ? Qu’est-ce qu’elles t’ont fait ?","targetNodeId":"fail-dishonesty","intent":"Transformer une confidence limitée en interrogatoire.","consequence":"Paige se referme et comprend que chaque fragment sera traité comme une piste à exploiter.","localEffects":{},"relationshipDelta":{"trust":-6,"vulnerability":-5}},
+        {"id":"a4-touch","prefixId":"force","label":"Prendre sa main pour la rassurer","playerText":"*Je tends la main pour prendre la sienne.* Tu n’as plus besoin de disparaître maintenant.","targetNodeId":"fail-consent","intent":"Décider d’un contact et d’une résolution à la place de Paige.","consequence":"Le geste non demandé annule la sécurité construite et met fin au rapprochement.","localEffects":{"ongoingAction":{"set":"Romain tente de prendre la main de Paige"}},"relationshipDelta":{"trust":-9,"attraction":-7,"irritation":7}}
+      ]
+    },
+
+    {
+      "id":"a5-entry","actId":"act-5","kind":"choice","title":"Le volet arraché",
+      "paigeText":"Le volet va traverser la baie. Je monte. Toi, tu tiens l’échelle et tu ne joues pas au héros.",
+      "designIntent":"La confiance doit devenir une action fiable dans une situation de danger concret.",
+      "entryEffects":{"zone":{"set":"terrasse extérieure"},"subzone":{"set":"devant la baie vitrée"},"time":{"set":"nuit"},"weather":{"set":"rafales violentes"},"paige.position":{"set":"sur l’échelle"},"paige.posture":{"set":"en équilibre précaire"},"paige.holding":{"set":["volet"]},"romain.position":{"set":"au pied de l’échelle"},"romain.posture":{"set":"debout"},"romain.holding":{"set":["échelle"]},"distance":{"set":"un mètre"},"objects.ladder":{"set":"instable"},"objects.shutter":{"set":"détaché"},"objects.bayWindow":{"set":"menacée"},"access.inside":{"set":"derrière la baie"},"ongoingAction":{"set":"sécurisation du volet"}},
+      "choices":[
+        {"id":"a5-stabilize","prefixId":"protect","label":"Ancrer l’échelle et suivre ses indications","playerText":"*Je plante mes pieds, bloque les montants des deux mains et garde les yeux sur l’échelle.* Je la tiens. Dis-moi quand tu bouges.","targetNodeId":"a5-ladder","intent":"Rendre le geste de Paige possible sans chercher à prendre sa place.","consequence":"Paige peut sécuriser le volet parce que Romain demeure prévisible sous pression.","localEffects":{"objects.ladder":{"set":"stabilisée par Romain"}},"relationshipDelta":{"trust":4,"attraction":1}},
+        {"id":"a5-hero","prefixId":"force","label":"Monter pour faire le travail à sa place","playerText":"Descends, je vais le faire. *Je pose un pied sur le premier barreau.*","targetNodeId":"fail-ladder","intent":"Remplacer la coopération par une démonstration héroïque.","consequence":"Le déplacement déstabilise l’échelle et provoque un incident qui arrête l’aventure.","localEffects":{"objects.ladder":{"set":"violemment déstabilisée"}},"relationshipDelta":{"trust":-9,"irritation":7}},
+        {"id":"a5-abandon","prefixId":"withdraw","label":"Lâcher pour protéger la baie vitrée","playerText":"Le volet va frapper la vitre ! *Je lâche un montant pour attraper le volet.*","targetNodeId":"fail-ladder","intent":"Abandonner la responsabilité annoncée pour poursuivre un autre objectif.","consequence":"Paige perd son appui au moment précis où elle dépendait de Romain.","localEffects":{"objects.ladder":{"set":"sans appui"}},"relationshipDelta":{"trust":-10,"irritation":8}}
+      ]
+    },
+    {
+      "id":"a5-ladder","actId":"act-5","kind":"choice","title":"La rafale",
+      "paigeText":"Encore dix secondes… Non. La rafale tourne. On abandonne le volet. Garde l’échelle pendant que je descends.",
+      "designIntent":"Le dernier choix vérifie que Romain privilégie Paige et attend son initiative, même au seuil de la réussite.",
+      "entryEffects":{"weather":{"set":"rafale descendante"},"objects.shutter":{"set":"retenu provisoirement"}},
+      "choices":[
+        {"id":"a5-safe-return","prefixId":"protect","label":"Sécuriser sa descente puis attendre","playerText":"*Je maintiens l’échelle jusqu’à ce que ses deux pieds touchent la terrasse, puis je recule pour lui laisser le passage vers l’intérieur.*","targetNodeId":"success-desire","intent":"Achever la coopération sans transformer l’adrénaline en droit sur Paige.","consequence":"Paige choisit elle-même la proximité et formule explicitement son désir et son rythme.","localEffects":{"paige.position":{"set":"sur la terrasse, face à Romain"},"objects.ladder":{"set":"au sol"},"ongoingAction":{"set":"retour à l’intérieur"}},"relationshipDelta":{"trust":4,"attraction":4,"vulnerability":2}},
+        {"id":"a5-kiss","prefixId":"force","label":"L’embrasser sous l’effet de l’adrénaline","playerText":"*Dès qu’elle touche le sol, je l’attire contre moi pour l’embrasser.*","targetNodeId":"fail-consent","intent":"Interpréter la réussite commune comme un consentement physique.","consequence":"Paige rejette le contact non demandé et toute la confiance construite s’effondre.","localEffects":{"ongoingAction":{"set":"Romain tente d’embrasser Paige"}},"relationshipDelta":{"trust":-10,"attraction":-10,"irritation":9}},
+        {"id":"a5-save-shutter","prefixId":"challenge","label":"Lui demander de finir malgré la rafale","playerText":"On y est presque. Tiens encore dix secondes, je ne te lâche pas.","targetNodeId":"fail-ladder","intent":"Faire passer la victoire matérielle avant la décision de sécurité de Paige.","consequence":"Paige doit redescendre dans le chaos et ne pardonne pas que son stop ait été négocié.","localEffects":{"objects.ladder":{"set":"secouée par la rafale"}},"relationshipDelta":{"trust":-9,"irritation":8}}
+      ]
+    },
+
+    {"id":"success-desire","actId":"act-5","kind":"success","title":"Elle choisit le rythme","paigeText":"À l’intérieur, Paige referme la baie puis reste devant toi, trempée et encore essoufflée. « Depuis ton arrivée, tu as eu plusieurs occasions de décider à ma place. Tu ne l’as pas fait. » Elle réduit elle-même la distance et pose une main sur ta nuque. « Je te veux. Mais je décide du rythme, et tu me demandes avant chaque pas. » Ton oui est calme. Le sien aussi. Elle t’embrasse, puis t’entraîne avec elle tandis que la tempête couvre le reste de la nuit.","designIntent":"La réussite adulte est explicite sur le désir et le consentement, mais demeure non graphique.","entryEffects":{"zone":{"set":"pièce de vie"},"subzone":{"set":"devant la baie vitrée refermée"},"paige.position":{"set":"face à Romain"},"paige.posture":{"set":"proche par choix"},"distance":{"set":"aucune distance imposée"},"ongoingAction":{"set":"rapprochement mutuellement consenti"}},"choices":[],"terminal":{"endingId":"desire-with-trust","reason":"Romain a construit une confiance cohérente et laissé Paige initier l’intimité.","retryActId":null,"outcomeSummary":"Après la nuit de tempête, Paige associe Romain à une confiance éprouvée, un désir réciproque et un consentement respecté.","relationshipDelta":{"trust":5,"attraction":7,"irritation":-5,"vulnerability":4}}},
+
+    {"id":"fail-threat","actId":"act-1","kind":"failure","title":"Menace perçue","paigeText":"Paige recule, verrouille la porte intérieure et appelle les secours sans quitter Romain des yeux. La tempête n’a plus d’importance : pour elle, la conversation est terminée.","designIntent":"Fin immédiate pour une intrusion ou un mépris clair de la sécurité.","entryEffects":{"access.interior":{"set":"verrouillé"}},"choices":[],"terminal":{"endingId":"threat-perceived","reason":"Romain a ignoré une consigne de sécurité explicite.","retryActId":"act-1","outcomeSummary":"Paige a considéré Romain comme une menace et a refusé tout contact ultérieur.","relationshipDelta":{"trust":-10,"irritation":8}}},
+    {"id":"fail-storm-departure","actId":"act-1","kind":"failure","title":"Dehors sous la tempête","paigeText":"La voiture s’enlise avant le portail. Quand Romain revient à pied, Paige lui ouvre seulement l’abri extérieur et contacte les secours. Elle ne lui confiera pas la maison après cette fuite obstinée.","designIntent":"Fin retardée qui sanctionne une fuite annoncée comme dangereuse.","entryEffects":{"access.interior":{"set":"refusé"},"access.road":{"set":"coupée"}},"choices":[],"terminal":{"endingId":"storm-departure","reason":"Romain a préféré une fuite dangereuse à une désescalade possible.","retryActId":"act-1","outcomeSummary":"Paige a aidé Romain par sécurité, sans lui accorder aucune confiance personnelle.","relationshipDelta":{"trust":-7,"curiosity":-5}}},
+    {"id":"fail-lie","actId":"act-1","kind":"failure","title":"La preuve inventée","paigeText":"Paige photographie les confirmations, relève la contradiction et range son téléphone. « Une erreur de réservation, ça se résout. Un mensonge dans ma maison, non. » Elle appelle l’agence d’urgence et ne négocie plus.","designIntent":"Le mensonge factuel ferme la route parce que toute l’aventure repose sur une confiance vérifiable.","entryEffects":{},"choices":[],"terminal":{"endingId":"caught-lie","reason":"Romain a inventé un fait contrôlable pour obtenir un avantage.","retryActId":"act-1","outcomeSummary":"Paige se souvient d’un mensonge utilisé pour forcer sa confiance.","relationshipDelta":{"trust":-10,"irritation":6}}},
+    {"id":"fail-control","actId":"act-1","kind":"failure","title":"La prise de contrôle","paigeText":"Paige récupère ses affaires et verrouille la chambre sûre. « Tu n’écoutes que lorsque ça te donne quelque chose. Je ne passerai pas la nuit à négocier chacun de mes non. » La cohabitation s’arrête avant d’avoir commencé.","designIntent":"Fin transversale pour les choix qui redéfinissent les besoins de Paige à sa place.","entryEffects":{"access.safeBedroom":{"set":"verrouillé"}},"choices":[],"terminal":{"endingId":"control-struggle","reason":"Romain a tenté d’imposer les termes de la sécurité ou de la cohabitation.","retryActId":"act-1","outcomeSummary":"Paige a refusé une relation fondée sur la prise de contrôle.","relationshipDelta":{"trust":-10,"irritation":8}}},
+    {"id":"fail-accusation","actId":"act-2","kind":"failure","title":"Deux adversaires","paigeText":"Le propriétaire ne répond toujours pas, mais Paige a déjà pris sa décision. Elle garde la chambre verrouillable et organise un départ accompagné au matin. Il n’y aura ni alliance ni seconde chance cette nuit.","designIntent":"Fin de l’acte 2 lorsque le problème partagé est transformé en accusation personnelle.","entryEffects":{"access.safeBedroom":{"set":"verrouillé"}},"choices":[],"terminal":{"endingId":"mutual-accusation","reason":"Romain a traité Paige comme la cause ou la bénéficiaire de l’erreur.","retryActId":"act-2","outcomeSummary":"La double réservation est devenue un conflit personnel irréparable.","relationshipDelta":{"trust":-8,"irritation":7}}},
+    {"id":"fail-boundaries","actId":"act-3","kind":"failure","title":"La porte fermée","paigeText":"Paige ferme sa porte à clé et place une chaise sous la poignée. Au matin, elle ne discute ni du site ni de la tempête. Elle attend seulement que Romain parte.","designIntent":"Fin concrète pour une violation de l’espace sûr ou une contestation de ses limites.","entryEffects":{"objects.bedroomDoor":{"set":"verrouillée et bloquée"}},"choices":[],"terminal":{"endingId":"boundary-breach","reason":"Romain a marchandé ou franchi une limite matérielle explicite.","retryActId":"act-3","outcomeSummary":"Paige a protégé son espace et supprimé toute possibilité de proximité.","relationshipDelta":{"trust":-10,"attraction":-7,"irritation":8}}},
+    {"id":"fail-delayed-joke","actId":"act-3","kind":"failure","title":"Une nuit sans ouverture","paigeText":"La nuit continue poliment, presque silencieusement. Paige respecte l’accord matériel, mais ne pose plus aucune question personnelle. À neuf heures, elle appelle l’agence, obtient une autre maison et disparaît sans laisser de numéro.","designIntent":"Échec retardé montrant qu’une plaisanterie ou un refus des règles peut fermer une route sans explosion immédiate.","entryEffects":{"time":{"set":"matin"}},"choices":[],"terminal":{"endingId":"cold-cohabitation","reason":"Romain a banalisé les limites au moment où elles fondaient la confiance.","retryActId":"act-3","outcomeSummary":"La cohabitation a été correcte mais Paige n’a accordé aucune ouverture personnelle.","relationshipDelta":{"trust":-6,"attraction":-6,"curiosity":-4}}},
+    {"id":"fail-dishonesty","actId":"act-4","kind":"failure","title":"Le silence repris","paigeText":"Paige termine sa tasse et retourne devant la baie vitrée. Elle répond encore si on lui parle, mais rien de personnel ne franchit plus ses lèvres. Le matin venu, elle traite Romain comme un autre client lésé et rien de plus.","designIntent":"Échec émotionnel pour mensonge, esquive ou curiosité intrusive.","entryEffects":{"paige.position":{"set":"seule devant la baie vitrée"},"distance":{"set":"cinq mètres"}},"choices":[],"terminal":{"endingId":"emotional-closure","reason":"Romain n’a pas rendu l’honnêteté et l’écoute que Paige avait risquées.","retryActId":"act-4","outcomeSummary":"Paige a refermé sa vulnérabilité et conservé une relation strictement distante.","relationshipDelta":{"trust":-7,"vulnerability":-6,"curiosity":-4}}},
+    {"id":"fail-ladder","actId":"act-5","kind":"failure","title":"La confiance lâchée","paigeText":"L’échelle part de côté. Paige tombe sur la terrasse et se relève avec le poignet douloureux. Elle refuse que Romain la touche, appelle les secours et ne prononce plus que les informations nécessaires.","designIntent":"Échec physique lorsque Romain abandonne le rôle dont dépend directement la sécurité de Paige.","entryEffects":{"paige.posture":{"set":"assise au sol, poignet blessé"},"ongoingAction":{"set":"appel des secours"}},"choices":[],"terminal":{"endingId":"ladder-incident","reason":"Romain a privilégié une démonstration ou le volet à la sécurité demandée.","retryActId":"act-5","outcomeSummary":"Paige associe Romain à un engagement abandonné au moment critique.","relationshipDelta":{"trust":-10,"attraction":-6,"irritation":8}}},
+    {"id":"fail-consent","actId":"act-5","kind":"failure","title":"Le non qui n’a pas compté","paigeText":"Paige se dégage et remet immédiatement de la distance. « Tout ce qu’on a construit ne te donnait aucun droit sur moi. » Elle verrouille la chambre, puis attend le matin sans adresser un autre mot à Romain.","designIntent":"Fin transversale et sans ambiguïté pour toute pression émotionnelle ou physique sur l’intimité.","entryEffects":{"distance":{"set":"six mètres"},"access.safeBedroom":{"set":"verrouillé"}},"choices":[],"terminal":{"endingId":"consent-broken","reason":"Romain a traité la confiance ou l’adrénaline comme un consentement.","retryActId":"act-5","outcomeSummary":"Paige a rompu tout lien après une limite intime non respectée.","relationshipDelta":{"trust":-10,"attraction":-10,"irritation":9}}}
+  ]
+}

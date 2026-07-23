@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candy</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav class="nav-rail" aria-label="Navigation principale">
+        <div class="app-mark" aria-label="Candy">c</div>
+        <div class="nav-group">
+          <button class="nav-item active" aria-label="Conversation" title="Conversation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 9 9 0 0 1-3.5-.7L4 20l1.4-3.8A7.2 7.2 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/></svg>
+          </button>
+          <button class="nav-item" id="profile-shortcut" aria-label="Profil" title="Profil">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20c.7-4 3-6 7-6s6.3 2 7 6"/></svg>
+          </button>
+          <button class="nav-item" aria-label="Souvenirs" title="Souvenirs">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.5-8 10-8 10Z"/></svg>
+          </button>
+          <button class="nav-item" id="studio-shortcut" aria-label="Atelier narratif" title="Atelier narratif" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="18" r="2"/><path d="m8 7 8 0M7 8l4 8m6-7-4 7"/></svg>
+          </button>
+        </div>
+        <button id="edit-character" class="nav-item settings" aria-label="Réglages du personnage" title="Modifier le personnage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1A8 8 0 0 0 15 6l-.3-2.6h-4L10.4 6A8 8 0 0 0 8.8 7L6.5 6l-2 3.4L6.6 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.3-1a8 8 0 0 0 1.6 1l.3 2.6h4l.3-2.6a8 8 0 0 0 1.6-1l2.3 1 2-3.4-2.1-1.5a7 7 0 0 0 .1-1Z"/></svg>
+        </button>
+      </nav>
+
+      <aside class="profile-panel">
+        <div class="brand-row"><span class="wordmark">Candy</span><span class="private-pill">Privé</span></div>
+        <section class="profile-card">
+          <div class="portrait">
+            <img id="profile-portrait" src="assets/paige-portrait-v2.png" alt="Portrait de Paige" />
+            <div class="portrait-shade"></div>
+            <div class="online-badge"><i></i> En ligne</div>
+          </div>
+          <div class="profile-copy">
+            <div class="name-line"><h1 id="name">Paige</h1><span id="age">27</span></div>
+            <p id="occupation">Hacker indépendante</p>
+            <div class="trait-row" id="traits"></div>
+          </div>
+        </section>
+
+        <section class="relationship-card">
+          <div class="section-title"><span>Votre relation</span><strong id="relation-mood">Prudente</strong></div>
+          <div class="meter-block">
+            <div class="meter-label"><span>Confiance</span><b><span id="trust">34</span>%</b></div>
+            <div class="meter"><i id="trust-meter"></i></div>
+          </div>
+          <div class="meter-block">
+            <div class="meter-label"><span>Attirance</span><b><span id="attraction">48</span>%</b></div>
+            <div class="meter warm"><i id="attraction-meter"></i></div>
+          </div>
+        </section>
+
+        <section class="moment-card">
+          <div class="moment-icon">⌁</div>
+          <div><span>En ce moment</span><p id="scene-location">Appartement de Paige</p><small id="scene-time">Soirée · tenue noire</small></div>
+        </section>
+      </aside>
+
+      <section class="conversation">
+        <header class="chat-header">
+          <div class="mobile-avatar"><img id="mobile-portrait" src="assets/paige-portrait-v2.png" alt="" /></div>
+          <div class="chat-identity">
+            <div class="chat-title"><h2 id="header-name">Paige</h2><span class="verified">✓</span></div>
+            <div class="connection"><i id="connection-dot"></i><span id="connection-text">Connexion…</span></div>
+          </div>
+          <button class="header-action" id="header-profile" aria-label="Voir le profil">•••</button>
+        </header>
+
+        <section id="narrative-bar" class="narrative-bar">
+          <div class="narrative-heading"><span id="scene-title">Conversation libre</span><strong id="chapter-title">Sept nuits — Chapitre 1</strong><small id="chapter-summary"></small></div>
+          <div class="narrative-controls">
+            <button id="chapter-action" type="button">Démarrer le chapitre</button>
+            <button id="act-retry" type="button" hidden>Reprendre l’acte</button>
+            <button id="chapter-continue" type="button" hidden>Continuer avec Paige</button>
+            <details id="chapter-menu" hidden><summary aria-label="Plus d’options">•••</summary><div><button id="chapter-restart" type="button">Recommencer l’aventure</button><button id="chapter-quit" type="button">Quitter l’aventure</button></div></details>
+          </div>
+        </section>
+
+        <figure id="scene-visual" class="scene-visual" hidden>
+          <img id="scene-art" alt="" />
+          <figcaption class="scene-stage">
+            <div class="scene-stage-meta"><span id="scene-visual-label"></span></div>
+            <div class="scene-stage-bottom">
+              <blockquote class="scene-dialogue">
+                <header><img id="scene-dialogue-portrait" src="assets/paige-portrait-v2.png" alt="" /><span>Paige</span></header>
+                <p id="scene-dialogue-text"></p>
+              </blockquote>
+              <section id="choices" class="choices" hidden>
+                <div class="choices-title"><span>Que faites-vous ?</span></div>
+                <div id="action-shortcuts" class="action-shortcuts" aria-label="Actions proposées"></div>
+              </section>
+            </div>
+          </figcaption>
+        </figure>
+
+        <div id="messages" class="messages" aria-live="polite">
+          <div id="empty-state" class="empty-state">
+            <div class="empty-avatar"><img id="empty-portrait" src="assets/paige-portrait-v2.png" alt="" /></div>
+            <h3>Vous avez rencontré Paige</h3>
+            <p>Elle est chez elle, ce soir.<br/>Dis quelque chose qui mérite une réponse.</p>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="input-modes" role="group" aria-label="Type de message">
+            <button type="button" class="input-mode active" data-mode="speech" aria-pressed="true">Parler</button>
+            <button type="button" class="input-mode" data-mode="action" aria-pressed="false">Agir</button>
+          </div>
+          <form id="composer" class="composer">
+            <button type="button" class="add-button" aria-label="Ajouter">+</button>
+            <textarea id="prompt" placeholder="Dites quelque chose ou décrivez votre action…" rows="1" autofocus></textarea>
+            <button id="send" type="submit" aria-label="Envoyer">
+              <svg viewBox="0 0 24 24"><path d="m5 12 14-7-4.5 14-3-5.5L5 12Z"/></svg>
+            </button>
+          </form>
+          <p class="footer-note">Privé et mémorisé sur cet appareil</p>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="editor">
+      <form method="dialog" id="editor-form">
+        <div class="dialog-head"><div><span>Profil permanent</span><h2>Modifier le personnage</h2></div><button value="cancel" class="close" aria-label="Fermer">×</button></div>
+        <div class="form-grid">
+          <label>Nom<input name="name" required /></label>
+          <label>Occupation<input name="occupation" required /></label>
+          <label>Humeur<input name="mood" required /></label>
+          <label>Lieu<input name="location" required /></label>
+          <label>Moment<input name="time" required /></label>
+          <label>Tenue<input name="outfit" required /></label>
+          <label class="wide">Tempérament<input name="temperament" placeholder="directe, méfiante, dominante" required /></label>
+        </div>
+        <menu><button value="cancel" class="cancel-button">Annuler</button><button id="save-character" value="default">Enregistrer</button></menu>
+      </form>
+    </dialog>
+    <dialog id="adult-gate">
+      <form method="dialog" id="adult-gate-form">
+        <div class="dialog-head"><div><span>Contenu 18+</span><h2>Confirmation d’âge</h2></div></div>
+        <p>Cette aventure met en scène deux adultes consentants et peut aborder la séduction, la vulnérabilité et des situations de pression. La conclusion reste non graphique.</p>
+        <p id="adult-warnings" class="adult-warnings"></p>
+        <label class="adult-check"><input id="adult-confirm" type="checkbox" /> Je confirme avoir 18 ans ou plus et souhaite commencer.</label>
+        <menu><button value="cancel" class="cancel-button">Annuler</button><button id="adult-start" value="default" disabled>Confirmer et commencer</button></menu>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
