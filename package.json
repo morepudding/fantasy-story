@@ -14,7 +14,8 @@
     "smoke:studio-ai": "node tools/smoke-studio-assistant.js",
     "qa:visual": "electron tools/capture-visual-qa.js",
     "image:paige:canonical": "powershell -NoProfile -ExecutionPolicy Bypass -File image-generation/scripts/Invoke-PaigeCanonical.ps1",
-    "image:paige:identity-test": "powershell -NoProfile -ExecutionPolicy Bypass -File image-generation/scripts/Invoke-PaigeIdentityTests.ps1"
+    "image:paige:identity-test": "powershell -NoProfile -ExecutionPolicy Bypass -File image-generation/scripts/Invoke-PaigeIdentityTests.ps1",
+    "play:cli": "node tools/play-branching-book.js"
   },
   "devDependencies": {
     "electron": "^40.2.0"

@@ -1,0 +1,691 @@
+{
+  "id": "sept-nuits-ch1-relation",
+  "title": "Sept nuits — Chapitre 1 — La maison sous la tempête",
+  "designNotes": {
+    "principles": [
+      "La maison provoque la rencontre sans porter l’enjeu.",
+      "Le joueur apprend Paige par la relance.",
+      "Une bonne fin, exactement deux routes.",
+      "Même soin de prose pour les mauvaises réponses."
+    ]
+  },
+  "premise": "Paige et Romain ont réservé la même maison. Une nuit forcée ensemble devient l’occasion de se découvrir, de risquer la confiance puis d’assumer ou non leur désir.",
+  "dramaticQuestion": "Romain reconnaîtra-t-il ce que Paige lui offre sans confondre curiosité, confiance, attirance et permission ?",
+  "fixedBeats": [
+    "arrivée",
+    "conversation personnelle",
+    "confiance éprouvée",
+    "attirance reconnue",
+    "suite choisie"
+  ],
+  "stateModel": [
+    "direct ou repaired",
+    "trust",
+    "attraction",
+    "continuation"
+  ],
+  "acts": [
+    {
+      "id": "act-1",
+      "index": 1,
+      "title": "Quelqu’un est déjà là",
+      "entryNodeId": "intro-arrival",
+      "movement": "Transformer la méfiance en curiosité, ou fermer la rencontre."
+    },
+    {
+      "id": "act-2",
+      "index": 2,
+      "title": "Deux inconnus dans la cuisine",
+      "entryNodeId": "a2-direct",
+      "alternateEntryNodeIds": [
+        "a2-repaired"
+      ],
+      "movement": "Découvrir pourquoi chacun voulait être seul."
+    },
+    {
+      "id": "act-3",
+      "index": 3,
+      "title": "Ce qu’on regarde quand l’autre se tait",
+      "entryNodeId": "a3-search",
+      "alternateEntryNodeIds": [
+        "a3-message"
+      ],
+      "movement": "Mettre la confiance à l’épreuve."
+    },
+    {
+      "id": "act-4",
+      "index": 4,
+      "title": "La distance choisie",
+      "entryNodeId": "a4-question",
+      "alternateEntryNodeIds": [
+        "a4-dark"
+      ],
+      "movement": "Rendre l’attirance volontaire et lisible."
+    },
+    {
+      "id": "act-5",
+      "index": 5,
+      "title": "Après la pluie",
+      "entryNodeId": "a5-morning",
+      "alternateEntryNodeIds": [
+        "a5-light"
+      ],
+      "movement": "Choisir une suite hors du huis clos."
+    }
+  ],
+  "entryNodeId": "intro-arrival",
+  "nodes": [
+    {
+      "id": "intro-arrival",
+      "actId": "act-1",
+      "title": "La lumière dans la maison",
+      "role": "anchoring",
+      "sceneText": "Quatre heures de route, puis les derniers kilomètres avec la mer à gauche et rien à droite que ses phares sur la pluie. Romain avait loué la maison pour une semaine précisément parce qu’il ne connaissait personne ici.\n\nLe code de la boîte fonctionne. La clé est bien à l’intérieur. Pourtant, au moment où il referme la portière, une lumière s’allume derrière la fenêtre du rez-de-chaussée. Une silhouette passe, disparaît.\n\nIl reste sous la pluie, son sac pendant à une épaule.",
+      "humanStake": "Installer Romain, son désir de solitude et la présence de Paige.",
+      "relationalMovement": "Aucun : ancrage uniquement.",
+      "choices": [
+        {
+          "id": "anchor-wipe",
+          "role": "anchoring",
+          "label": "Essuyer la pluie sur son visage",
+          "playerText": "Romain passe une main sur son visage. Ça ne change pas grand-chose.",
+          "targetNodeId": "a1-threshold"
+        },
+        {
+          "id": "anchor-bag",
+          "role": "anchoring",
+          "label": "Changer son sac d’épaule",
+          "playerText": "Romain change son sac d’épaule. La sangle lui scie aussitôt l’autre côté.",
+          "targetNodeId": "a1-threshold"
+        },
+        {
+          "id": "anchor-number",
+          "role": "anchoring",
+          "label": "Revérifier le numéro de la maison",
+          "playerText": "Romain compare l’adresse à sa réservation. Il ne s’est pas trompé de maison.",
+          "targetNodeId": "a1-threshold"
+        }
+      ]
+    },
+    {
+      "id": "a1-threshold",
+      "actId": "act-1",
+      "title": "La chaîne",
+      "role": "strategic",
+      "sceneText": "La clé tourne, mais la chaîne intérieure retient la porte.\n\n— Attends. Ne pousse pas.\n\nLa femme dans l’entrebâillement tient son téléphone à la main. Derrière elle, une valise ouverte occupe le couloir. Elle est arrivée avant lui, pas depuis longtemps.\n\nRomain retire la clé de la serrure.\n\n— J’ai réservé la maison.\n— Moi aussi.\n— J’ai le mail, si tu veux.\n— Je veux bien. Mais pose ton sac d’abord.\n\nElle indique le sol près de ses pieds. Elle ne crie pas. Elle ne lui ouvre pas non plus.\n\n— Après, on compare.",
+      "humanStake": "Paige vérifie s’il entend une limite avant de défendre son droit.",
+      "relationalMovement": "L’écoute crée une curiosité immédiate ; la défense peut être réparée ; l’humour ferme la porte.",
+      "choices": [
+        {
+          "id": "threshold-comply",
+          "label": "Poser le sac sans discuter",
+          "playerText": "D’accord. Je le pose. Après, on compare.",
+          "targetNodeId": "a2-direct",
+          "approach": "Traiter sa sécurité avant le litige.",
+          "value": "Attention",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Paraître trop docile.",
+          "immediateConsequence": "Paige retient qu’il a écouté immédiatement.",
+          "delayedTrace": ""
+        },
+        {
+          "id": "threshold-joke",
+          "label": "Répondre par une plaisanterie",
+          "playerText": "Tu accueilles toujours les locataires avec une chaîne, ou j’ai droit à un traitement spécial ?",
+          "targetNodeId": "fail-a1-joke",
+          "approach": "Désamorcer par l’humour.",
+          "value": "Légèreté",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Minimiser sa peur.",
+          "immediateConsequence": "Paige refuse de poursuivre la conversation.",
+          "delayedTrace": ""
+        },
+        {
+          "id": "threshold-proof",
+          "label": "Montrer d’abord la réservation",
+          "playerText": "Regarde au moins ça avant de décider que je suis le problème.",
+          "targetNodeId": "a1-repair",
+          "approach": "Faire reconnaître sa légitimité.",
+          "value": "Justice",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Ignorer sa consigne concrète.",
+          "immediateConsequence": "La preuve est valide, mais Paige note qu’il n’a pas posé son sac.",
+          "delayedTrace": ""
+        }
+      ]
+    },
+    {
+      "id": "a1-repair",
+      "actId": "act-1",
+      "title": "Avoir raison trop vite",
+      "role": "strategic",
+      "sceneText": "Paige lit l’écran sans toucher au téléphone. Même adresse. Mêmes dates.\n\n— C’est vrai. Tu as une réservation.\nElle désigne le sac, toujours contre la jambe de Romain.\n— Et tu n’as quand même pas fait la seule chose que je t’ai demandée.\n\nIl baisse les yeux. Vu d’ici, son empressement ressemble moins à une preuve qu’à une façon d’occuper tout l’espace disponible.\n\n— Alors ?",
+      "humanStake": "Romain peut réparer une première impression sans réciter une leçon.",
+      "relationalMovement": "Une excuse concrète transforme la défense en franchise.",
+      "choices": [
+        {
+          "id": "repair-debate",
+          "label": "Continuer à défendre son raisonnement",
+          "playerText": "La réservation prouve quand même que je ne suis pas entré au hasard.",
+          "targetNodeId": "fail-a1-debate",
+          "approach": "Obtenir que Paige reconnaisse sa logique.",
+          "value": "Cohérence",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Transformer sa limite en débat.",
+          "immediateConsequence": "Paige comprend qu’il négociera chaque limite.",
+          "delayedTrace": ""
+        },
+        {
+          "id": "repair-own",
+          "label": "Reconnaître qu’il a voulu avoir raison",
+          "playerText": "J’ai voulu avoir raison avant de t’écouter. Mauvais réflexe. *Il pose le sac.*",
+          "targetNodeId": "a2-repaired",
+          "approach": "Nommer son erreur et la corriger.",
+          "value": "Franchise",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Perdre la face.",
+          "immediateConsequence": "Paige ouvre, moins rassurée que curieuse de son changement de ton.",
+          "delayedTrace": ""
+        }
+      ]
+    },
+    {
+      "id": "a2-direct",
+      "actId": "act-2",
+      "title": "Ce qu’on fuit",
+      "role": "strategic",
+      "sceneText": "Romain pose le sac. Paige regarde encore ses mains, puis défait la chaîne.\n\n— Le téléphone. Pas trop près.\n\nIls comparent les deux confirmations dans l’entrée. Même adresse, mêmes dates, deux numéros de dossier. Paige appelle l’agence en haut-parleur. Au troisième passage de la musique d’attente, la ligne coupe.\n\n— Bon, dit-elle. On recommence demain.\n— Et cette nuit ?\n— La chambre ferme à clé. Le canapé est là.\n— Ça me va.\n\nElle paraît presque déçue de ne pas avoir à défendre davantage l’arrangement.\n\nUne demi-heure plus tard, la pluie frappe les vitres de la cuisine. Paige trouve une bouteille dans un placard et la pose entre eux.\n\n— Elle était déjà ouverte, dit-elle.\n— Argument moyen.\n— Je ne t’oblige pas.\n\nElle prend deux verres malgré tout. Romain accepte le sien. Ils parlent d’abord de la route, puis du village qu’aucun des deux n’a visité. Paige raconte qu’elle a raté l’entrée deux fois parce que le GPS plaçait la maison dans la mer. Romain rit. Elle aussi, brièvement.\n\nQuand le silence revient, il n’est plus tout à fait gênant.\n\n— Tu comptais vraiment passer une semaine ici tout seul ? demande Paige.",
+      "humanStake": "Paige offre une question personnelle et regarde s’il répond ou se fabrique un personnage.",
+      "relationalMovement": "Une réponse simple rend la curiosité réciproque.",
+      "choices": [
+        {
+          "id": "direct-perform",
+          "label": "Se donner un air mystérieux",
+          "playerText": "J’aime disparaître. Ça évite aux gens de croire qu’ils me connaissent.",
+          "targetNodeId": "fail-a2-perform",
+          "approach": "Produire une image séduisante.",
+          "value": "Mystère",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Remplacer une réponse par une posture.",
+          "immediateConsequence": "Paige reconnaît la fabrication.",
+          "delayedTrace": ""
+        },
+        {
+          "id": "direct-honest",
+          "label": "Répondre simplement, puis lui retourner la question",
+          "playerText": "J’avais besoin d’une semaine où personne n’attend rien de moi. Et toi ?",
+          "targetNodeId": "a3-search",
+          "approach": "Donner une vérité limitée.",
+          "value": "Réciprocité",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Admettre sa fatigue.",
+          "immediateConsequence": "Paige répond partiellement et commence à parler à Romain, pas au second locataire.",
+          "delayedTrace": ""
+        }
+      ]
+    },
+    {
+      "id": "a2-repaired",
+      "actId": "act-2",
+      "title": "La deuxième bouteille",
+      "role": "strategic",
+      "sceneText": "Romain regarde enfin son sac.\n\n— J’ai voulu avoir raison avant de t’écouter. Mauvais réflexe.\n\nIl le pose et recule d’un pas. Paige ne répond pas tout de suite. Elle prend son téléphone en photo, vérifie le nom sur sa pièce d’identité, puis retire la chaîne.\n\n— Entre avant que je change d’avis.\n— C’est chaleureux.\n— Tu es encore dehors. Je dose.\n\nIls appellent l’agence depuis la cuisine. Personne ne répond. Paige lui montre la chambre, le canapé et la serrure de la salle de bains. Le reste attendra demain.\n\nPlus tard, elle pose une bouteille entamée sur la table.\n\n— Trouvée dans le placard.\nRomain lit l’étiquette.\n— Elle était peut-être là pour déboucher l’évier.\n— Goûte. On saura.\n\nIl boit une gorgée et fait une grimace. Paige rit avant de pouvoir se retenir.\n\n— D’accord, dit-il. Évier.\n\nElle s’assoit en face de lui. Sa méfiance n’a pas disparu, mais elle a cessé de remplir toute la pièce.\n\n— Tu fais quoi, normalement ? demande-t-elle. À part insister devant les portes.",
+      "humanStake": "Paige lui donne une seconde chance et teste s’il peut être présent sans surjouer.",
+      "relationalMovement": "Une réponse ordinaire mais vraie obtient une curiosité choisie.",
+      "choices": [
+        {
+          "id": "repaired-plain",
+          "label": "Donner une réponse ordinaire et vraie",
+          "playerText": "Je travaille trop, je dors mal et je pensais qu’ici personne ne me demanderait ce que je fais dans la vie. Donc… presque réussi.",
+          "targetNodeId": "a3-message",
+          "approach": "Répondre sans transformer la scène en confession.",
+          "value": "Simplicité",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Paraître banal.",
+          "immediateConsequence": "Paige reconnaît la fatigue derrière la plaisanterie.",
+          "delayedTrace": ""
+        },
+        {
+          "id": "repaired-joke",
+          "label": "Continuer à plaisanter pour éviter de répondre",
+          "playerText": "En général, j’attends le deuxième verre avant l’effraction.",
+          "targetNodeId": "fail-a2-evasion",
+          "approach": "Prolonger le ton léger.",
+          "value": "Protection",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Ne rien donner en retour.",
+          "immediateConsequence": "Paige entend une nouvelle esquive.",
+          "delayedTrace": ""
+        }
+      ]
+    },
+    {
+      "id": "a3-search",
+      "actId": "act-3",
+      "title": "La recherche ouverte",
+      "role": "strategic",
+      "sceneText": "Paige fait tourner son verre.\n\n— Je voulais dormir.\n— Une semaine ?\n— Je suis très en retard.\n\nIl comprend qu’elle ne dira rien de plus pour l’instant. Il n’insiste pas. La conversation repart ailleurs. Elle se moque de ses chaussures trempées ; il découvre qu’elle déteste les raisins secs avec une énergie disproportionnée. Ils finissent par comparer les pires locations qu’ils ont connues.\n\nPaige cherche sur son téléphone une photo d’une baignoire installée au milieu d’une cuisine. Elle la lui montre. En revenant à l’écran précédent, son navigateur reste visible une seconde. Le nom complet de Romain est dans la barre de recherche.\n\nElle verrouille l’appareil.\n\n— J’ai cherché ton nom avant de t’ouvrir.\n— J’avais vu.\n— Je voulais savoir si quelque chose sortait. Avec la tempête et… enfin, tu comprends.\n\nElle pose le téléphone face contre table.\n\n— Tu peux trouver ça déplacé.",
+      "humanStake": "Romain découvre que la confiance de Paige n’exclut pas sa méfiance.",
+      "relationalMovement": "Une objection honnête approfondit la confiance ; le faux détachement l’efface.",
+      "choices": [
+        {
+          "id": "search-shrug",
+          "label": "Prétendre que cela ne le dérange pas",
+          "playerText": "Aucun problème. Je n’ai rien à cacher.",
+          "targetNodeId": "fail-a3-shrug",
+          "approach": "Éviter le conflit.",
+          "value": "Fluidité",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Mentir sur son malaise.",
+          "immediateConsequence": "Paige comprend qu’il joue l’homme facile.",
+          "delayedTrace": ""
+        },
+        {
+          "id": "search-honest",
+          "label": "Dire que ça le gêne et demander ce qu’elle cherchait",
+          "playerText": "Ça me gêne un peu. Mais je comprends pourquoi. Tu cherchais quoi, exactement ?",
+          "targetNodeId": "a4-question",
+          "approach": "Tenir ensemble sa limite et la raison de Paige.",
+          "value": "Honnêteté",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Admettre qu’il est touché.",
+          "immediateConsequence": "Paige lui dit ce qui l’aurait fait partir et ce qui l’a rassurée.",
+          "delayedTrace": ""
+        }
+      ]
+    },
+    {
+      "id": "a3-message",
+      "actId": "act-3",
+      "title": "Le prénom sur l’écran",
+      "role": "strategic",
+      "sceneText": "— Je travaille trop, je dors mal et je pensais qu’ici personne ne me demanderait ce que je fais dans la vie. Donc… presque réussi.\n\nPaige baisse le nez vers son verre pour cacher un sourire.\n\n— Je n’ai pas demandé ce que tu faisais.\n— C’est vrai. J’ai paniqué tout seul.\n\nElle lui parle alors de son travail, mais seulement par les bords : les horaires absurdes, les clients qui téléphonent après avoir ignoré trois messages, le besoin de couper son appareil sans réussir à le faire. Romain ne cherche pas le nom de l’entreprise. Paige le remarque.\n\nLa pluie redouble. Elle monte chercher une couverture. Son téléphone vibre sur la table, écran vers le haut. Une notification apparaît : « Alors, tu lui as dit pourquoi tu es vraiment partie ? »\n\nRomain lit la phrase avant d’avoir le temps de détourner les yeux. Il ne touche pas à l’appareil.\n\nQuand Paige revient, elle suit immédiatement son regard.\n\n— Tu as vu le message ?\n\nElle reste debout avec la couverture serrée contre elle.",
+      "humanStake": "Une information intime est devenue visible sans permission.",
+      "relationalMovement": "La précision sans curiosité forcée rend Paige libre de parler.",
+      "choices": [
+        {
+          "id": "message-demand",
+          "label": "Demander ce qu’elle n’a pas dit",
+          "playerText": "Pourquoi tu es vraiment partie ?",
+          "targetNodeId": "fail-a3-demand",
+          "approach": "Utiliser l’information pour obtenir une vérité.",
+          "value": "Curiosité",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Transformer un accident en droit de savoir.",
+          "immediateConsequence": "Paige reprend son téléphone et la distance avec lui.",
+          "delayedTrace": ""
+        },
+        {
+          "id": "message-exact",
+          "label": "Dire exactement ce qu’il a vu, sans demander la suite",
+          "playerText": "Seulement la notification. La phrase entière. Je n’ai pas touché au téléphone.",
+          "targetNodeId": "a4-dark",
+          "approach": "Donner les faits et lui laisser l’initiative.",
+          "value": "Fiabilité",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Posséder désormais une information sensible.",
+          "immediateConsequence": "Paige choisit elle-même de lui expliquer une partie de son départ.",
+          "delayedTrace": ""
+        }
+      ]
+    },
+    {
+      "id": "a4-question",
+      "actId": "act-4",
+      "title": "Ceux qui partent avant",
+      "role": "strategic",
+      "sceneText": "Paige reprend son téléphone.\n\n— Un nom dans les faits divers. Une photo qui ne correspond pas. Ce genre de choses.\n— Et ?\n— Et rien. Ton profil professionnel est très ennuyeux.\n— Je travaille beaucoup dessus.\n\nCette fois, son rire dure un peu. Elle lui montre ce qu’elle a trouvé. Romain corrige une vieille ville, reconnaît une photo qu’il aurait préféré oublier. Ils font défiler deux résultats, puis Paige lui rend le téléphone. Romain ne le remet pas tout de suite dans sa poche.\n\nIls quittent la table pour s’asseoir sur le tapis, près du radiateur. Paige ramène la couverture sur ses jambes et lui en laisse un coin sans commentaire. Elle finit par expliquer pourquoi elle est venue : depuis quelques mois, quelqu’un l’appelait chaque fois qu’elle essayait de prendre une décision seule. Ici, elle voulait deux jours sans répondre.\n\n— C’était ton copain ? demande Romain.\n— Plus maintenant.\n\nIl attend. Paige le regarde pour vérifier s’il va poser la question suivante. Il ne la pose pas.\n\nAprès un moment, elle tire un peu sur la couverture pour couvrir son genou.\n\n— Si la route rouvre demain, tu repars ?",
+      "humanStake": "Paige demande une vulnérabilité équivalente au moment où l’attirance devient visible.",
+      "relationalMovement": "Romain peut reconnaître sa peur ; une déclaration prématurée casse l’équilibre.",
+      "choices": [
+        {
+          "id": "question-admit",
+          "label": "Admettre ce qui lui fait peur",
+          "playerText": "Souvent. C’est plus simple de partir avant.",
+          "targetNodeId": "a5-morning",
+          "approach": "Répondre sans chercher à séduire.",
+          "value": "Vulnérabilité",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Dire une peur réelle.",
+          "immediateConsequence": "Paige ne le rassure pas ; elle rapproche son genou jusqu’au contact.",
+          "delayedTrace": ""
+        },
+        {
+          "id": "question-declare",
+          "label": "Lui dire qu’elle donne envie de rester",
+          "playerText": "Pas avec toi. Là, j’ai déjà envie de rester.",
+          "targetNodeId": "fail-a4-declare",
+          "approach": "Convertir l’ouverture en déclaration.",
+          "value": "Audace",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Faire porter une promesse trop rapide.",
+          "immediateConsequence": "Paige se lève ; la phrase a pris plus de place que leur relation.",
+          "delayedTrace": ""
+        }
+      ]
+    },
+    {
+      "id": "a4-dark",
+      "actId": "act-4",
+      "title": "Dans le noir",
+      "role": "strategic",
+      "sceneText": "Paige s’assoit lentement.\n\n— D’accord.\n\nElle pose l’appareil loin d’eux. Pendant un moment, elle ne dit rien. Puis elle explique qu’elle devait venir avec quelqu’un. La réservation avait été faite avant leur rupture ; elle avait décidé de garder la semaine.\n\n— Je n’avais pas envie qu’on me demande si j’allais bien toutes les vingt minutes.\n— Je peux espacer.\n— Trente, minimum.\n\nLa plaisanterie lui échappe. Romain sourit sans en profiter pour relancer. Paige lui donne la couverture et garde l’autre moitié. Ils parlent encore, moins longtemps à chaque fois, avec des silences qui ne réclament plus d’excuse.\n\nLe courant coupe au milieu d’une phrase. Paige cherche son téléphone à tâtons et heurte l’épaule de Romain. L’écran s’allume entre eux, assez bas pour n’éclairer que leurs mains.\n\n— Ça va ? demande-t-il.\n— Oui.\n\nSa main est restée sur son bras. Elle regarde où elle l’a posée, mais ne la retire pas.\n\n— Si tu veux te décaler, vas-y.",
+      "humanStake": "La proximité devient volontaire sans être encore une permission de l’embrasser.",
+      "relationalMovement": "Romain peut dire son envie et laisser Paige choisir.",
+      "choices": [
+        {
+          "id": "dark-stay",
+          "label": "Dire qu’il n’a pas envie de reculer",
+          "playerText": "J’ai pas envie de reculer.",
+          "targetNodeId": "a5-light",
+          "approach": "Nommer son désir sans agir à sa place.",
+          "value": "Désir",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Recevoir un refus net.",
+          "immediateConsequence": "Paige répond qu’elle non plus et garde sa main où elle est.",
+          "delayedTrace": ""
+        },
+        {
+          "id": "dark-kiss",
+          "label": "Profiter du moment pour l’embrasser",
+          "playerText": "*Romain se penche et l’embrasse.*",
+          "targetNodeId": "fail-a4-kiss",
+          "approach": "Répondre par un geste.",
+          "value": "Impulsion",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Décider avant Paige.",
+          "immediateConsequence": "Paige le repousse ; ce qui était possible ne l’est plus.",
+          "delayedTrace": ""
+        }
+      ]
+    },
+    {
+      "id": "a5-morning",
+      "actId": "act-5",
+      "title": "Le matin dans l’entrée",
+      "role": "strategic",
+      "sceneText": "Paige plisse les yeux.\n\n— Avant quoi ?\n— Avant que ça devienne compliqué.\n— C’est déjà compliqué. On a la même maison.\n\nIl rit. Elle aussi. Son genou finit par toucher le sien sous la couverture et aucun des deux ne le déplace. Ils parlent encore une heure, de choses moins importantes : une sœur qui envoie trop de messages, un patron incapable de raccrocher, le café que Paige refuse de boire sucré.\n\nQuand elle monte dormir, elle s’arrête sur la troisième marche.\n\n— Bonne nuit, Romain.\n\nC’est la première fois qu’elle utilise son prénom.\n\nAu matin, il se réveille avec la couverture remontée jusqu’aux épaules. Il ne se souvient pas de l’avoir placée ainsi. La route est praticable et les volets ouverts rendent la maison beaucoup plus ordinaire.\n\nPaige descend avec ses chaussures à la main. Elle les pose près de la porte, sans les enfiler.\n\n— Tu rentres directement ? demande-t-elle.\n— Je ne sais pas.\n— Ah.\n\nElle regarde son sac.\n\n— Et nous, on fait quoi ?",
+      "humanStake": "Romain doit choisir une continuité réelle plutôt qu’une jolie parenthèse.",
+      "relationalMovement": "Une demande présente ouvre la bonne fin.",
+      "choices": [
+        {
+          "id": "morning-storm",
+          "label": "Faire de la nuit une exception",
+          "playerText": "On garde ça comme une bonne histoire de vacances ?",
+          "targetNodeId": "fail-a5-storm",
+          "approach": "Donner un sens romanesque à la nuit.",
+          "value": "Récit",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Attribuer leur désir aux circonstances.",
+          "immediateConsequence": "Paige accepte la parenthèse et la referme.",
+          "delayedTrace": ""
+        },
+        {
+          "id": "morning-kiss",
+          "label": "Dire ce qu’il veut maintenant",
+          "playerText": "J’ai envie de t’embrasser.",
+          "targetNodeId": "ending-chosen-possibility",
+          "approach": "Assumer le désir et attendre.",
+          "value": "Clarté",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Recevoir un refus.",
+          "immediateConsequence": "Paige choisit de réduire elle-même la distance.",
+          "delayedTrace": ""
+        }
+      ]
+    },
+    {
+      "id": "a5-light",
+      "actId": "act-5",
+      "title": "Quand la lumière revient",
+      "role": "strategic",
+      "sceneText": "Paige garde les yeux sur lui.\n\n— Moi non plus.\n\nSa main reste sur son bras. Ils ne s’embrassent pas. Romain sent son pouce bouger une fois contre sa manche, puis s’arrêter. La pluie et le noir leur donnent une excuse pour rester là, mais plus pour ignorer ce qui se passe.\n\nIls parlent à voix basse. Paige lui demande s’il ronfle ; Romain répond qu’il n’a jamais réussi à s’entendre. Elle lui raconte qu’elle avait prévu trois livres et n’en a ouvert aucun. À quatre heures dix-sept, le courant revient et la lampe les surprend encore côte à côte.\n\nPaige retire sa main, seulement pour éteindre.\n\n— Laisse, dit-elle.\n— Pourquoi ?\n— J’étais mieux avant.\n\nDans le noir revenu, elle se rapproche à nouveau. Son épaule touche la sienne.\n\n— Romain ?\n— Oui ?\n— Tu attends quoi ?",
+      "humanStake": "Paige prend l’initiative et demande une réponse claire.",
+      "relationalMovement": "Une réponse nette suivie d’attente permet à Paige d’accomplir son choix.",
+      "choices": [
+        {
+          "id": "light-explain",
+          "label": "Expliquer qu’il respecte son rythme",
+          "playerText": "Je veux juste être sûr que tu en as envie.",
+          "targetNodeId": "fail-a5-explain",
+          "approach": "Formuler sa prudence.",
+          "value": "Respect",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Parler à la place de Paige.",
+          "immediateConsequence": "Paige refuse d’être administrée comme un problème délicat.",
+          "delayedTrace": ""
+        },
+        {
+          "id": "light-answer",
+          "label": "Répondre franchement et attendre",
+          "playerText": "J’ai envie de t’embrasser.",
+          "targetNodeId": "ending-chosen-possibility",
+          "approach": "Nommer le désir sans accomplir le geste.",
+          "value": "Franchise",
+          "benefit": "Faire progresser la relation selon cette approche.",
+          "cost": "S’exposer à la réaction de Paige.",
+          "risk": "Rester immobile face à un refus possible.",
+          "immediateConsequence": "Paige vient elle-même chercher le baiser.",
+          "delayedTrace": ""
+        }
+      ]
+    },
+    {
+      "id": "ending-chosen-possibility",
+      "actId": "act-5",
+      "title": "Pas à cause de la tempête",
+      "sceneText": "Paige le regarde.\n\n— Viens là.\n\nElle pose ses chaussures et fait le dernier pas. Paige attrape le pull de Romain et l’attire contre elle. Il pose une main sur sa nuque, puis l’embrasse.\n\nCette fois, aucun des deux ne se contente d’un baiser prudent. Paige entrouvre les lèvres contre les siennes et son dos heurte doucement le mur de l’entrée. Elle rit sans vraiment s’éloigner.\n\n— Ça va ? demande Romain.\n— Oui. Continue.\n\nIl l’embrasse de nouveau. Sa main descend jusqu’à sa taille ; Paige la guide sous son pull et se presse contre lui. Ses doigts à elle passent sous le col de Romain, glissent sur sa nuque, puis reviennent tirer son visage vers le sien.\n\nElle quitte sa bouche pour embrasser sa mâchoire, puis son cou. Romain resserre les mains sur ses hanches. Le souffle de Paige change lorsqu’il remonte le long de son dos, directement sur sa peau.\n\nElle lui prend la main et l’entraîne vers l’escalier sans rien ajouter. Sur le palier, Romain la rattrape. Paige se retourne contre lui et l’embrasse encore, plus impatiente, pendant qu’elle cherche la poignée derrière son dos.\n\nDans la chambre, elle retire son pull et le laisse tomber près du lit. Son haut suit. Romain reste une seconde à la regarder ; Paige attrape le bas de sa chemise et la lui retire à son tour.\n\n— Là, c’est mieux.\n\nElle le pousse sur le bord du lit et vient s’asseoir à califourchon sur ses cuisses. Sa poitrine se presse contre lui lorsqu’elle l’embrasse. Romain parcourt son dos nu, descend sur ses hanches, puis le long de sa cuisse. Paige accompagne sa main au lieu de la retenir.\n\nSes lèvres reviennent dans son cou. Elle défait lentement sa ceinture, relève les yeux vers lui et sourit lorsqu’il cesse enfin de chercher quelque chose à dire.\n\nLe reste de leurs vêtements rejoint le pull au pied du lit.",
+      "endingId": "shared-future",
+      "choices": []
+    },
+    {
+      "id": "fail-a1-joke",
+      "actId": "act-1",
+      "title": "La mauvaise seconde",
+      "sceneText": "Paige le regarde, puis referme presque la porte.\n\n— Traitement normal pour les inconnus qui plaisantent quand je leur demande de reculer.\n\nL’agence trouve une chambre à Romain au village. Ils avaient deux réservations légitimes. Ils n’auront pas de deuxième conversation.",
+      "endingId": "fail-a1-joke",
+      "choices": []
+    },
+    {
+      "id": "fail-a1-debate",
+      "actId": "act-1",
+      "title": "Chaque limite en procès",
+      "sceneText": "— Je ne t’ai pas demandé ce que prouvait la réservation. Je t’ai demandé de poser le sac.\n\nPaige appelle elle-même le numéro d’urgence. Elle n’a aucune envie de passer une semaine avec quelqu’un qui transforme le mot « stop » en sujet de discussion.",
+      "endingId": "fail-a1-debate",
+      "choices": []
+    },
+    {
+      "id": "fail-a2-perform",
+      "actId": "act-2",
+      "title": "Le personnage mystérieux",
+      "sceneText": "Paige incline la tête.\n\n— Ça doit être fatigant.\n— Quoi ?\n— De sous-titrer ta propre légende.\n\nElle finit son verre et monte. Romain a réussi à rester inconnu ; trop tard, il comprend que ce n’était pas son envie.",
+      "endingId": "fail-a2-perform",
+      "choices": []
+    },
+    {
+      "id": "fail-a2-evasion",
+      "actId": "act-2",
+      "title": "La plaisanterie de trop",
+      "sceneText": "Paige attend la suite. Il n’y en a pas.\n\n— Donc tu fais ça.\n— Quoi ?\n— Tu réponds jusqu’à ce qu’on oublie la question.\n\nElle ne semble pas vexée. Elle semble renseignée. La conversation devient légère, puis courte, puis terminée.",
+      "endingId": "fail-a2-evasion",
+      "choices": []
+    },
+    {
+      "id": "fail-a3-shrug",
+      "actId": "act-3",
+      "title": "Rien à cacher",
+      "sceneText": "— Ça te gêne, dit Paige.\n— Non.\n— Si.\n\nElle attend qu’il corrige. Romain sourit. Paige cesse d’insister. La soirée continue sans heurt et sans une seule phrase vraie.",
+      "endingId": "fail-a3-shrug",
+      "choices": []
+    },
+    {
+      "id": "fail-a3-demand",
+      "actId": "act-3",
+      "title": "Ce qui ne lui était pas destiné",
+      "sceneText": "Paige récupère son téléphone.\n\n— Je ne t’ai pas encore dit que tu pouvais poser cette question.\n— Je l’ai vue, c’est tout.\n— Voir n’est pas recevoir.\n\nElle monte avec la couverture et ne redescend pas.",
+      "endingId": "fail-a3-demand",
+      "choices": []
+    },
+    {
+      "id": "fail-a4-declare",
+      "actId": "act-4",
+      "title": "Une phrase trop grande",
+      "sceneText": "Paige retire son genou.\n\n— Tu ne me connais pas encore.\n\nLe problème n’est pas l’attirance. C’est la vitesse avec laquelle Romain en a fait une promesse. Il reste seul avec une phrase qui aurait peut-être été vraie plus tard.",
+      "endingId": "fail-a4-declare",
+      "choices": []
+    },
+    {
+      "id": "fail-a4-kiss",
+      "actId": "act-4",
+      "title": "Une seconde trop tôt",
+      "sceneText": "Paige tourne le visage et sa paume l’arrête contre l’épaule.\n\n— Non.\n\nElle déplace sa chaise à l’autre bout de la pièce. Il n’y a rien à expliquer : il a choisi le geste avant de connaître sa réponse.",
+      "endingId": "fail-a4-kiss",
+      "choices": []
+    },
+    {
+      "id": "fail-a5-storm",
+      "actId": "act-5",
+      "title": "Une belle parenthèse",
+      "sceneText": "— Oui, dit Paige. On peut la remercier.\n\nElle sourit, prend son sac et ouvre la porte. La phrase leur offre une version parfaite de la nuit : exceptionnelle, accidentelle, terminée.",
+      "endingId": "fail-a5-storm",
+      "choices": []
+    },
+    {
+      "id": "fail-a5-explain",
+      "actId": "act-5",
+      "title": "Le rythme de Paige",
+      "sceneText": "— Pour moi ? répète Paige.\n\nElle recule enfin.\n\n— Je viens de te demander d’arrêter de faire semblant. Ne décide pas maintenant que je suis trop fragile pour ma propre question.\n\nL’intimité ne revient pas.",
+      "endingId": "fail-a5-explain",
+      "choices": []
+    }
+  ],
+  "endings": [
+    {
+      "id": "shared-future",
+      "kind": "success",
+      "category": "chosen-desire",
+      "resolution": "Paige et Romain choisissent une suite au-delà de la tempête.",
+      "cost": "Ils abandonnent la protection du hasard et assument leur désir.",
+      "preservedStates": [
+        "chosen-continuation"
+      ]
+    },
+    {
+      "id": "fail-a1-joke",
+      "kind": "failure",
+      "category": "relation-closed",
+      "resolution": "Romain a traité la peur de Paige comme une occasion de paraître drôle.",
+      "cost": "La possibilité de rapprochement se ferme.",
+      "retryActId": "act-1",
+      "cause": "Romain a traité la peur de Paige comme une occasion de paraître drôle."
+    },
+    {
+      "id": "fail-a1-debate",
+      "kind": "failure",
+      "category": "relation-closed",
+      "resolution": "Romain a continué à débattre d’une limite simple après l’avoir comprise.",
+      "cost": "La possibilité de rapprochement se ferme.",
+      "retryActId": "act-1",
+      "cause": "Romain a continué à débattre d’une limite simple après l’avoir comprise."
+    },
+    {
+      "id": "fail-a2-perform",
+      "kind": "failure",
+      "category": "relation-closed",
+      "resolution": "Romain a remplacé une réponse personnelle par une posture séduisante.",
+      "cost": "La possibilité de rapprochement se ferme.",
+      "retryActId": "act-2",
+      "cause": "Romain a remplacé une réponse personnelle par une posture séduisante."
+    },
+    {
+      "id": "fail-a2-evasion",
+      "kind": "failure",
+      "category": "relation-closed",
+      "resolution": "Romain a utilisé l’humour pour ne rien risquer de personnel.",
+      "cost": "La possibilité de rapprochement se ferme.",
+      "retryActId": "act-2",
+      "cause": "Romain a utilisé l’humour pour ne rien risquer de personnel."
+    },
+    {
+      "id": "fail-a3-shrug",
+      "kind": "failure",
+      "category": "relation-closed",
+      "resolution": "Romain a préféré paraître détendu plutôt que reconnaître son malaise.",
+      "cost": "La possibilité de rapprochement se ferme.",
+      "retryActId": "act-3",
+      "cause": "Romain a préféré paraître détendu plutôt que reconnaître son malaise."
+    },
+    {
+      "id": "fail-a3-demand",
+      "kind": "failure",
+      "category": "relation-closed",
+      "resolution": "Romain a traité une information accidentelle comme une invitation.",
+      "cost": "La possibilité de rapprochement se ferme.",
+      "retryActId": "act-3",
+      "cause": "Romain a traité une information accidentelle comme une invitation."
+    },
+    {
+      "id": "fail-a4-declare",
+      "kind": "failure",
+      "category": "relation-closed",
+      "resolution": "Romain a transformé une ouverture fragile en déclaration prématurée.",
+      "cost": "La possibilité de rapprochement se ferme.",
+      "retryActId": "act-4",
+      "cause": "Romain a transformé une ouverture fragile en déclaration prématurée."
+    },
+    {
+      "id": "fail-a4-kiss",
+      "kind": "failure",
+      "category": "relation-closed",
+      "resolution": "Romain a pris la proximité pour une permission d’embrasser Paige.",
+      "cost": "La possibilité de rapprochement se ferme.",
+      "retryActId": "act-4",
+      "cause": "Romain a pris la proximité pour une permission d’embrasser Paige."
+    },
+    {
+      "id": "fail-a5-storm",
+      "kind": "failure",
+      "category": "relation-closed",
+      "resolution": "Romain a attribué leur rapprochement aux circonstances plutôt que de choisir une suite.",
+      "cost": "La possibilité de rapprochement se ferme.",
+      "retryActId": "act-5",
+      "cause": "Romain a attribué leur rapprochement aux circonstances plutôt que de choisir une suite."
+    },
+    {
+      "id": "fail-a5-explain",
+      "kind": "failure",
+      "category": "relation-closed",
+      "resolution": "Romain a parlé au nom de Paige au lieu de répondre à son invitation.",
+      "cost": "La possibilité de rapprochement se ferme.",
+      "retryActId": "act-5",
+      "cause": "Romain a parlé au nom de Paige au lieu de répondre à son invitation."
+    }
+  ],
+  "dialogueDraft": {
+    "language": "fr",
+    "status": "written-with-ecrire-dialogues"
+  },
+  "presentation": {
+    "showChapterSummary": false
+  }
+}

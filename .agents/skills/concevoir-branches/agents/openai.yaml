@@ -1,0 +1,4 @@
+interface:
+  display_name: "Concevoir des branches"
+  short_description: "Scénarios interactifs et choix crédibles"
+  default_prompt: "Utilise $concevoir-branches pour construire cette arborescence narrative avant toute écriture de dialogue."
